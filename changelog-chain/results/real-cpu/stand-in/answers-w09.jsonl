@@ -1,0 +1,30 @@
+{"key": "6723de86787e55923991f332aab1468b", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1275\", \"summary\": \"auth-gateway memory (resources.memory) changed from 512Mi to 1024Mi.\"}"}
+{"key": "e5d5d89310b7281a06a0ef9e4c453546", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1283\", \"summary\": \"billing-worker CPU (resources.cpu) raised from 2250m to 3250m.\"}"}
+{"key": "de9c1a15954abb635615cff5f4102b14", "text": "{\"kind\": \"cert_renewal\", \"ticket\": \"CHG-1284\", \"summary\": \"inventory-api TLS certificate expiry (certificate.not_after) changed from 2028-01-02 to 2027-02-16.\"}"}
+{"key": "3cb57197009c6649538015a3a3548e23", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1285\", \"summary\": \"orders-api readers role binding: removed <person-bcafa0>, leaving <person-7351d5>, <person-deba63>, <person-f681a4>.\"}"}
+{"key": "c760ce17f590d70cdde05827e5cf6f38", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"auth-gateway lazy_images rollout (rollout.lazy_images_percent) lowered from 50 to 5 percent.\"}"}
+{"key": "3f4c04f476b0a1e89a1b94199a3aa94c", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1287\", \"summary\": \"orders-api CPU (resources.cpu) raised from 1750m to 2750m.\"}"}
+{"key": "6d6a5c31641b8dd869682e6c5c8adc3d", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1286\", \"summary\": \"auth-gateway lazy_images rollout (rollout.lazy_images_percent) raised from 5 to 25 percent.\"}"}
+{"key": "dee2892cb90496abd4e38fa37b6757d5", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1288\", \"summary\": \"edge-proxy operators role binding: added <person-0dd741>.\"}"}
+{"key": "7f793588fb98ad6399efe0436d09cd1e", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1289\", \"summary\": \"search-svc readers role binding: added <person-f72e28>.\"}"}
+{"key": "23902e3828e62c8a2905bb6ed9d6f9d0", "text": "{\"kind\": \"scaling\", \"ticket\": \"none\", \"summary\": \"search-svc CPU (resources.cpu) raised from 500m to 750m.\"}"}
+{"key": "01dbf9c94fabda4c0559acbdffc36e75", "text": "{\"kind\": \"alert_threshold\", \"ticket\": \"CHG-1290\", \"summary\": \"search-svc error rate alert threshold (thresholds.error_rate_pct) raised from 1.2 to 2.4.\"}"}
+{"key": "d92c741ea9676f900b0eccfca8a738ee", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1286\", \"summary\": \"auth-gateway lazy_images rollout (rollout.lazy_images_percent) raised from 25 to 50 percent.\"}"}
+{"key": "00203641251cc88ea5e1669dba8cbd19", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1291\", \"summary\": \"notify-svc ingress allow-list (ingress.allowed_cidrs): added 198.51.100.0/26.\"}"}
+{"key": "2389df16b16ed815e36d140162e8a6bb", "text": "{\"kind\": \"scaling\", \"ticket\": \"none\", \"summary\": \"search-svc memory (resources.memory) changed from 512Mi to 1024Mi.\"}"}
+{"key": "7bece3ce96d9d5ba2e8239cbc2e398ee", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1292\", \"summary\": \"notify-svc ingress allow-list (ingress.allowed_cidrs): added 198.51.100.32/28.\"}"}
+{"key": "90ffa7654c8ce7925a6d813ce5ef3bbc", "text": "{\"kind\": \"secret_rotation\", \"ticket\": \"CHG-1294\", \"summary\": \"media-cdn api_token rotated from [MASKED SECRET] to [MASKED SECRET].\"}"}
+{"key": "a469962e9357f9945d4b73caee9559e6", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"none\", \"summary\": \"auth-gateway connect timeout (timeouts.connect_ms) lowered from 500 to 200.\"}"}
+{"key": "2fd672b730390afc9c921b108d39ad77", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1296\", \"summary\": \"auth-gateway ingress allow-list (ingress.allowed_cidrs): added 198.51.100.0/26.\"}"}
+{"key": "6dca52b3873720ab5aef4f3fc35ee3cc", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1297\", \"summary\": \"notify-svc readers role binding: added <person-29f013>.\"}"}
+{"key": "1d46b2d21129f755e26a6c313eccac08", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1298\", \"summary\": \"reports-batch edge_cache rollout (rollout.edge_cache_percent) set from empty to 5 percent.\"}"}
+{"key": "cd6ff2a361732af03cfde39ef91e9ea4", "text": "{\"kind\": \"access_change\", \"ticket\": \"none\", \"summary\": \"auth-gateway readers role binding: added <person-0dd741>.\"}"}
+{"key": "cd1439c252a1560c05539ef392ec196b", "text": "{\"kind\": \"dns_record\", \"ticket\": \"CHG-1300\", \"summary\": \"media-cdn DNS record records.api.target changed from lb-4.example.net to lb-5.example.net.\"}"}
+{"key": "5ce9dd1362280646c20ff620c911a49a", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1301\", \"summary\": \"billing-worker flag lazy_images (flags.lazy_images) changed from false to true.\"}"}
+{"key": "632c9aa5bb1e2e576ad3e17b4e73e9de", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"inventory-api fast_search rollout (rollout.fast_search_percent) lowered from 100 to 25 percent.\"}"}
+{"key": "be8f272bdb5082b4eb19a021e8f65951", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1304\", \"summary\": \"media-cdn flag fast_search (flags.fast_search) changed from false to true.\"}"}
+{"key": "e51ffc79424247fe3ce400516203799d", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1305\", \"summary\": \"auth-gateway flag lazy_images (flags.lazy_images) changed from true to false.\"}"}
+{"key": "87f2b7b709997bca2c117217be7aa02c", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1302\", \"summary\": \"inventory-api fast_search rollout (rollout.fast_search_percent) raised from 25 to 100 percent.\"}"}
+{"key": "fe4b549498619f64df7b68074146e30d", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1298\", \"summary\": \"reports-batch edge_cache rollout (rollout.edge_cache_percent) raised from 5 to 25 percent.\"}"}
+{"key": "f1aba2b9430889bfc477de5a397e17ac", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1306\", \"summary\": \"search-svc operators role binding: added <person-7351d5>.\"}"}
+{"key": "0161eeb9f84d241c1a404bea6e3e780b", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1307\", \"summary\": \"billing-worker replicas changed from 7 to 8.\"}"}

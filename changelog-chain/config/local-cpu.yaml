@@ -1,0 +1,46 @@
+# The real run in results/real-cpu. Both small models ran on this machine's 4-core CPU through
+# llama-cpp-python's OpenAI-compatible server (reader on :8081, writer on :8082). The machine had no
+# Claude API key, so the large model is backend: queue: a large Claude model answered each queued
+# prompt as a stand-in, without the answer key. Its tokens are estimated (characters / 4 plus a
+# reasoning allowance), priced at the published API rates below, and its seconds use an assumed speed.
+# For a real large model, set large to {backend: anthropic, model: claude-opus-5-5, effort: low}.
+mode: real
+data:
+  events: 600
+  seed: 7
+chain:
+  alpha_kind: 0.1
+  alpha_ticket: 0.1
+  min_history: 30
+  max_ticket_options: 6
+  retry_small_once: true
+  trust_bar: 30
+models:
+  reader:
+    backend: openai_compat
+    base_url: http://localhost:8081/v1
+    model: qwen2.5:3b
+    tier: small
+    cache: results/real-cpu/cache/reader.jsonl
+  writer:
+    backend: openai_compat
+    base_url: http://localhost:8082/v1
+    model: llama3.2:3b
+    tier: small
+    cache: results/real-cpu/cache/writer.jsonl
+  large:
+    backend: queue
+    model: large-claude
+    tier: large
+    answers: results/real-cpu/stand-in/answers-*.jsonl
+    pending: results/real-cpu/stand-in/pending.jsonl
+prices:
+  large-claude:   # the published API rates of the large model in config/chain.yaml
+    input: 4.0
+    output: 20.0
+  sim-large:
+    input: 4.0
+    output: 20.0
+local_compute:
+  watts: 35
+  usd_per_kwh: 0.15

@@ -1,0 +1,35 @@
+# Check a file of claims against their sources: the same committee and gate, no catalog.
+name = "factcheck"
+drop = []
+source = { use = "specialist_router.steps.claims:from_file", with = { path = "claims.jsonl" } }
+
+[[stage]]
+id = "check-similarity"
+use = "specialist_router.steps.claims:check"
+lanes = { member = "bge_small" }
+
+[[stage]]
+id = "check-hhem"
+use = "specialist_router.steps.claims:check"
+lanes = { member = "hhem" }
+
+[[stage]]
+id = "check-lettuce"
+use = "specialist_router.steps.claims:check"
+lanes = { member = "lettuce" }
+
+[[stage]]
+id = "check-tamarillo"
+use = "specialist_router.steps.claims:check"
+lanes = { member = "tamarillo" }
+
+[[stage]]
+id = "judge"
+use = "specialist_router.steps.claims:judge"
+workers = 4
+
+[[stage]]
+id = "gate"
+use = "specialist_router.steps.claims:gate"
+after = ["check-similarity", "check-hhem", "check-lettuce", "check-tamarillo", "judge"]
+with = { weights = "weights.json" }

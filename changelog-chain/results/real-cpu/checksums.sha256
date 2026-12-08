@@ -1,0 +1,35 @@
+# sha256 of every input and output of the real run. Check with: sha256sum -c results/real-cpu/checksums.sha256
+# Model files (not in the repo; scripts/pull_gguf_dockerhub.sh downloads and checks them into models/):
+48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e  models/qwen2.5-3b-q4km.gguf
+91651317fc958f8e6b4f1414cd71e2529ad335b4a6af9c3add2f5f09c822fba0  models/llama3.2-3b-q4km.gguf
+# Synthetic data (not in the repo; regenerated identically by smchain generate --events 600 --seed 7):
+a068679b294a13fd8bdf7b6c3d369588475824611cf964a352ec5710bcf16d70  data/commits.jsonl
+cdddac89fa4883533294fe35556aca90c352556e3ec90d8a39ef74504f3aa637  data/tickets.jsonl
+d9323b2b1fa593603f80e9a9d6839e130e628f50d335359bdf956e63c48ed09e  data/truth.jsonl
+b543fa33e91c7f62840b0e35e4a4708bf82e5e8d88dacd157097d5982020471b  data/ticket_truth.jsonl
+# Run config and committed results:
+4436dfe276565cebb5f35de3beff0be37546f5f7b33ed5fc3967f654f0760bfb  config/local-cpu.yaml
+cf3c9cad682d6a642052e5fa30b2902c82f79de4f20eda7eaa2571579fb4b5bb  config/sim.yaml
+2f09e21dc45c3241ffd8d9a584081f778b42458e7dbbc7f151678b54783de4b2  results/real-cpu/cache/reader.jsonl
+0fbd979942ef0578a9249318222d1308825e7a857261cfa5e5f99d2a665d075e  results/real-cpu/cache/writer.jsonl
+bf0ef96e2d3a24136809e70f6540d539640a33a3a7c6561714c206dd9c4f8006  results/real-cpu/stand-in/answers-c000.jsonl
+fde3e2c412704871fc2673e64f3c645fa9ce2e2273d196719a5cf7b9fb923061  results/real-cpu/stand-in/answers-c001.jsonl
+997e8c3b419cc7f694a98f4da9e962f36244c9fce8a7943357658fb083027ddf  results/real-cpu/stand-in/answers-c002.jsonl
+ac4e2cfe22c5f8fb065f2de8fe95837c7216eae0d629b60a329921bb34a403fb  results/real-cpu/stand-in/answers-c100.jsonl
+192d9541fa34439d2e7ae5be372c5c6c4af4558bb4d840346e92e591b802d1b5  results/real-cpu/stand-in/answers-c200.jsonl
+4a40226947775b54a1a0ec6d1b78e469d7e5e1543ab7605d57739d09831b9e34  results/real-cpu/stand-in/answers-w00.jsonl
+0f8e2129f87a6fc2f33e737f84281f11b625d34b0a1f16283b09a759974f17f4  results/real-cpu/stand-in/answers-w01.jsonl
+28ed0463897bc2d392ada55c63ae5a82a877f4f978f50ddceb676b897e8cbe80  results/real-cpu/stand-in/answers-w02.jsonl
+ea2c7b184248e2a56836ce466ea234d827a0306813176c22bfc61fb8fe6c9717  results/real-cpu/stand-in/answers-w03.jsonl
+792e330ca368d697776d573e2552dd18e49ef98886058d73ad48fecc73cbe670  results/real-cpu/stand-in/answers-w04.jsonl
+23163ae6123b7533497c28fee00bbafc29264cd244903f61803f4152d17c2cd8  results/real-cpu/stand-in/answers-w05.jsonl
+ee3b983857f5a53eadc00643447c4cabdfa6413770418db3f8b65c4bd36f73c4  results/real-cpu/stand-in/answers-w06.jsonl
+27104e862f8f7a71f9728161f351c1e54318f414444dacfbad48b394d55a7de7  results/real-cpu/stand-in/answers-w07.jsonl
+b24a219f95fa253eff05ae465bdc3e6c57af22ddb70f4a95cd8f7e97dd85ca3d  results/real-cpu/stand-in/answers-w08.jsonl
+94944d6e47f76e9dce14352da4f55c771c8d2e7075e250792fb6e2ded63352b1  results/real-cpu/stand-in/answers-w09.jsonl
+353530458b41614b56884353195db8af8bd831b36806056eb3ca87808cc60d72  results/real-cpu/rows-chain.jsonl
+cc5b7be4fb798c438a7b78ebad546aa9f35b40c80c03440b3324f30bb038cc15  results/real-cpu/rows-classic.jsonl
+321bc7cb6e73ed715aaa89a9c8d3557a946a8a5158f92afd341e3c2874d33aad  results/real-cpu/rows-large.jsonl
+deb8940442779999c1ddd590c0a723ac7d7c596aef50d592adf76bf3887696ff  results/real-cpu/trace.jsonl.gz
+c387f38d6241179f0d1cfa7b3e0a5d5fc12600ca800894dfc13407d56a27abc8  results/real-cpu/server-logs/reader-server.log.gz
+42f5f37f6409535f3481c3f44289f1f495a11e0914ac00563801d17b659895df  results/real-cpu/server-logs/writer-server.log.gz

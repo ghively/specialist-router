@@ -1,0 +1,194 @@
+# Change-log chain
+
+*Part of [specialist-router](../README.md). It shares no code with the catalog chain. The first command block starts at the
+repository root; everything after it runs from this folder.*
+
+**Small models first. A large model only when a check fails.**
+
+This demo does one job with a chain of cheap steps, and measures it against handing the whole job to one large model: what it gets right, what it costs, how slow it is, and where it loses.
+
+The job: every change to a repository of service config becomes one plain sentence in a change log, tied to the ticket that asked for it.
+
+```
+evt-00412  orders-api  deploy.yaml  "orders-api now runs 6 replicas instead of 4."  Scaling  CHG-1187  sure
+```
+
+Everything here is synthetic: ten invented services, invented tickets and people, `example.com` addresses and documentation-only IP ranges. The design is inspired by a general pattern (a model that learns from the corrections people already make), not by any company's system.
+
+## Try it in two minutes
+
+You need Python 3.10 or newer. No GPU, no API key.
+
+```bash
+cd changelog-chain
+python -m venv .venv && . .venv/bin/activate
+python -m pip install -e .
+smchain demo
+```
+
+`smchain demo` generates the config repo and tickets, runs the job three ways on the same 581 changes, prints the comparison, and builds a results page at `results/latest/demo.html`. Open that file in a browser. It writes only to `data/` and `results/latest/`, which git ignores. It walks through the chain step by step and lets you teach the classic model yourself.
+
+## The three kinds of model
+
+| | What it is | What it does here | Runs on |
+|---|---|---|---|
+| **Classic** | Naive Bayes and a logistic ranker from scikit-learn. Not a language model. | Names the kind of change and picks the ticket. Learns from every row a person corrects, in milliseconds. | Any laptop |
+| **Small LLM** | Two 3B-parameter models behind any OpenAI-compatible server (Ollama, llama.cpp, vLLM). | One reads each ticket once into fields. The other writes the sentence. | Modest machines, one per model if you like |
+| **Large LLM** | Claude (`claude-opus-5-5`, low effort). | Only called when a step fails a check or the classic model is not sure. Gets a narrowed question, not the whole job. | The API |
+
+Plain rules sit between every step: find the change, mask secrets and emails before any model sees them, check every model answer, and run a final leak check before anything is written.
+
+The masking rules only catch what they describe: secret-sounding key names, a few known token shapes, long random-looking strings and email addresses. A short password in free text, or a secret shaped like an ordinary word, gets through, and the final leak check uses the same rules. Email pseudonyms are a keyed hash. Before you use real data, set `SMCHAIN_MASK_SALT` to a private value and keep it the same between runs; with the public default, anyone with this code can test a guessed address against a pseudonym. `smchain run` warns when it is not set. The benchmark and demo ignore it, so that committed results replay.
+
+**Model licences.** Qwen2.5 3B, the reader used here, is under the Qwen Research License, which restricts commercial use. Llama 3.2 3B has its own community licence. Check both before using this at work, or point the config at models whose licences allow your use (they will need their own run: the numbers below are for these two).
+
+## How the chain decides it is sure
+
+The classic models give probabilities, but probabilities alone are not a promise. The chain uses **conformal prediction**: it keeps a running record of how surprised the model was on past labelled changes, and for a new change it keeps every answer that would not be more surprising than 90% of those. That targets a 90% chance the right answer is among those kept; with a model that keeps changing it is not a formal guarantee. If only one answer survives, the model acts alone. If several do, the large model gets just those options.
+
+That gives one knob, `alpha` in `config/chain.yaml`. Lower alpha means the classic model acts alone less often, the large model is called more, and the result is more accurate and more expensive. The benchmark sweeps it.
+
+## It learns from the people who use it
+
+A person fills in the right ticket in the change log, and the classic models update on the spot:
+
+```bash
+smchain run          # process new commits, append rows to changelog/changes-<date>.csv
+# ...fill in your_ticket (and your_kind if the kind was wrong)...
+smchain learn        # the classic models learn from every labelled row
+```
+
+`smchain autolabel` fills the labels from the answer key, so you can watch the loop without typing.
+
+Trust is meant to be earned per kind of change: a kind would only stop needing review after **30 "sure" answers in a row that a person approved without an edit**. Three stages, of which only the first is built:
+
+1. **Watch** (built). The chain fills every row, marks it "sure" or not, and a person checks each one.
+2. **Suggest** (design, not built). The person only confirms or fixes, with "sure" rows listed first. Today rows are in commit order.
+3. **Trusted** (design, not built). A kind that passed the bar is written without review, with spot checks. Today the code counts the streaks and nothing acts on them.
+
+## Results
+
+### Real run: small models on a CPU, a stand-in for the large model
+
+> **Read this first.** The two small models are real: Qwen2.5 3B and Llama 3.2 3B, 4-bit, served by llama.cpp on a 4-core CPU with no GPU, and timed. The classic models, checks and masking are real. The **large model is a large Claude model** that answered every large-model prompt without the answer key. There was no API key on the machine, so its answers went through a queue instead of API calls; they are committed in [`results/real-cpu/stand-in/`](results/real-cpu/stand-in/) and the run replays from them. **Accuracy is measured. Cost and large-model speed are worked out, not billed or timed** (see below).
+>
+> Limits of the stand-in: the exact model ID and harness were not recorded. The 300 baseline prompts were answered 30 to a batch in one shared context, and the chain's 177 in five batches, not as independent API calls, so an API run could score differently. The answer key was on the same disk, and keeping it out of reach was by instruction only.
+
+How cost and speed were worked out:
+
+- **Tokens:** each large-model prompt and answer is counted as characters / 4, plus 150 reasoning tokens per answer, because a large model thinks before it answers and that is billed.
+- **Cost:** those tokens priced at the published API rates of the large model in `config/chain.yaml`, $4 per million input tokens and $20 per million output tokens. Small models ran locally, so they have no API bill; the only cost counted for them is electricity (35 W, $0.15 per kWh), about 2 cents per 1,000 changes. The chain's whole cost is its 177 large-model calls.
+- **Large-model seconds:** an assumed API speed of 1.2 s per call plus 3,000 prompt tokens and 70 output tokens a second.
+- **Fairness:** the chain's own large-model calls are counted exactly the same way, so the cost and speed gap comes only from how many large-model calls each side makes, how long they are, and the small models' real CPU time.
+
+300 changes, 612 tickets, processed in order. The classic models and the chain answer a change, then learn the right answer before the next one. That assumes every row is labelled, correctly and at once, which real use will not manage. **The large-model baseline does not learn and gets no history**: no labelled examples, only the open tickets and the service list. A large model given recent labelled changes might do better; that was not tried.
+
+| | Classic only (no LLM) | Small-model chain | One large model (stand-in) |
+|---|---|---|---|
+| Ticket picked right | 70.0% | 91.3% | 89.7% |
+| Kind named right | 95.0% | 100.0% | 100.0% |
+| Ticket right, hard tickets | 63.2% | 85.3% | 80.9% |
+| Ticket right, changes with no ticket | 30.0% | 83.3% | 96.7% |
+| Ticket right, first 100 (cold start) | 50.0% | 86.0% | 88.0% |
+| Secrets or emails leaked into the log | 0 | 0 | 0 |
+| Right when it said sure | 100.0% (of 78) | 95.2% (of 126) | n/a |
+| Changes that called the large model | 0% | 58.3% (33.3% in the second half) | 100% |
+| Large-model calls | 0 | 177 | 300 |
+| Cost per 1,000 changes (worked out as above) | $0.00 | $2.97 | $8.02 |
+| ... of which small models (local, electricity only) | $0.00 | $0.02 | $0.00 |
+| ... of which large-model calls | $0.00 | $2.95 | $8.02 |
+| Typical seconds per change, ticket reading counted | 0.0 | 11.9 | 4.2 (assumed API speed) |
+| Slowest 5%, ticket reading counted | 0.0 | 33.4 | 4.4 (assumed API speed) |
+| Typical seconds per change, ticket reading not counted | 0.0 | 7.2 | 4.2 (assumed API speed) |
+| Slowest 5%, ticket reading not counted | 0.0 | 14.8 | 4.4 (assumed API speed) |
+
+Full report: [`results/real-cpu/report.md`](results/real-cpu/report.md). How it was run, what each file proves, and how to rerun it: [`docs/REAL-RUN.md`](docs/REAL-RUN.md). A second live run from empty caches gave byte-identical answers from both small models and the same accuracy on every measure. The results page, [`docs/index.html`](docs/index.html), shows this run.
+
+What it says:
+
+- **The chain matched the stand-in on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
+- **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against that model at those prices, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
+- **Naming the kind is easy for a classic model.** 95% with no language model at all.
+- **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
+
+  | Ticket picked right | |
+  |---|---|
+  | Classic ranker alone | 70.0% |
+  | Classic ranker + the small reader's ticket fields, no large model | 79.0% |
+  | Full chain (adds large-model decisions when the classic models are unsure) | 91.3% |
+- **The small writer passes the mechanical checks, which is less than being right.** It wrote 290 of the 300 sentences and every one passed: names the service and the new values, no numbers that are not in the change, up/down words agree with a single numeric change, nothing the leak rules catch. The checks do not look at old values, at added against removed, or at the rest of the wording, and some sentences state things that did not happen.
+
+### Simulated run
+
+`smchain demo` runs the same benchmark in about a minute with simulated language models (assumed error rates in `config/sim.yaml`), so anyone can see the method without models or a key. On 581 changes it shows the same shape: chain 88.1% and large 88.1% on tickets, $2.08 against $7.94 per 1,000 changes. Committed report: [`results/sim/report.md`](results/sim/report.md), page: [`docs/sim.html`](docs/sim.html) (`make sim` rewrites both).
+
+## Where the small chain loses
+
+From the real run:
+
+- **Changes with no ticket.** The chain is 13 points behind the large model (83% against 97%). A classic ranker is biased toward picking *some* ticket, and "none of these" is the hardest answer to learn.
+- **Speed on a CPU.** The benchmark reads each ticket the first time a change needs it. Counting that, a typical change takes about 12 seconds and the slowest 5% about 33 (mean 14), against about 4 for one large-model call at an assumed API speed. Reading is about 6.7 seconds of the average; if tickets were read as they arrive, a typical change would take about 7 seconds and the slowest 5% about 15, still slower than the baseline. Fine for a change log, wrong for anything a person waits on.
+- **Sentences can be wrong, not just clumsy.** 14 of the 290 small-model sentences talk about the commit message, several falsely or as nonsense. One passed every check: "Changed media-cdn service from updating replicas to 6 replicas, with a commit message of "media-cdn: update replicas"." Another says a change to an alert threshold was made "updating error rate pct commit message accordingly". Nothing scores this.
+- **Cold start.** For the first 100 changes the classic models are rarely sure, so every change goes to the large model and the chain is slightly less accurate (86% against 88%). It was still cheaper here, because its large-model prompts are narrowed to a few options.
+- **Trust takes a long time to earn, on purpose.** When the chain says "sure" it is right 95% of the time. Stringing 30 of those together takes hundreds of changes for common kinds and far more for rare ones. No kind reached the bar in 300 changes.
+- **Checks only catch what they test.** A small model can be wrong in a way no check looks for, and that row goes out unflagged.
+
+## Run it against real models
+
+1. Install [Ollama](https://ollama.com) on one or more machines and pull the two small models:
+   ```bash
+   ollama pull qwen2.5:3b
+   ollama pull llama3.2:3b
+   ```
+2. Install the Claude SDK and sign in:
+   ```bash
+   python -m pip install -e '.[anthropic]'
+   ant auth login   # or set ANTHROPIC_API_KEY
+   ```
+3. Point `config/chain.yaml` at your machines (each model has its own `base_url`), then start small:
+   ```bash
+   smchain bench --mode real --limit 100 --out results/real
+   smchain page --results results/real
+   ```
+   100 changes through all three ways is a few hundred large-model calls. Check the prices in `config/chain.yaml` against current pricing before you run more.
+
+**No GPU, no Ollama, no key?** That is how the committed real run was made, and [`docs/REAL-RUN.md`](docs/REAL-RUN.md) records every setting, file and checksum. To rerun it with the same models, settings and changes:
+
+```bash
+python -m pip install 'llama-cpp-python[server]==0.3.38'
+scripts/pull_gguf_dockerhub.sh models      # the exact model files, checked by sha256
+scripts/serve_small_models.sh models       # reader on :8081, writer on :8082, context 4096
+scripts/rerun_real.sh live                 # 300 changes, then compares with results/real-cpu
+```
+
+`scripts/rerun_real.sh replay` does the same from the committed answers in about two minutes, with no models at all.
+
+In that config the large model is `backend: queue`. Unanswered prompts go to `results/real-cpu/stand-in/pending.jsonl`; answer them (by hand, with another model, or with the API) as JSON lines in `answers-*.jsonl`, and rerun until nothing is pending. Small-model answers are cached, so reruns are fast. To use the API instead, change the large model to `backend: anthropic`.
+
+[`docs/DEPLOY.md`](docs/DEPLOY.md) shows how to spread the steps across machines, with a Docker Compose file for the simple case. [`docs/DESIGN.md`](docs/DESIGN.md) explains every step and check.
+
+## What is in this folder
+
+```
+config/chain.yaml      the chain: models, machines, alpha, trust bar, prices
+config/sim.yaml        the assumed error rates for simulated runs
+src/smchain/
+  generate.py          synthetic services, changes and tickets
+  gitsource.py         builds a real git repo of YAML and reads changes back from it
+  mask.py              secrets and emails out before any model sees text
+  learner.py           the classic models, conformal prediction, the trust gate
+  llm.py               OpenAI-compatible client, Claude client, simulator
+  chain.py             the chain itself
+  checks.py            every check a model answer has to pass
+  bench.py, report.py  the three-way benchmark and its report
+  cli.py               the smchain command
+results/real-cpu/      the committed real run: results, every model call (trace), answers, server logs, checksums
+scripts/               pull the exact models, serve them, rerun the real run and compare; the ablation
+results/sim/           the committed simulated run
+docs/index.html        the results page for the real run (docs/sim.html for the demo)
+tests/                 offline tests
+```
+
+## License
+
+MIT

@@ -1,0 +1,30 @@
+{"key": "19343c0dc0e43330eec0fb97033bae08", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1221\", \"summary\": \"inventory-api replicas changed from 6 to 7.\"}"}
+{"key": "e32125eb3f4cfc967364c691bcbaaf35", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1214\", \"summary\": \"search-svc rollout.lazy_images_percent raised from 25 to 100.\"}"}
+{"key": "d5859bc95fdca5c07979bf3773593302", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1223\", \"summary\": \"billing-worker flag flags.bulk_export changed from true to false, disabling bulk export.\"}"}
+{"key": "938d03da31f552e86e9e31f404bb9bef", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1224\", \"summary\": \"edge-proxy image bumped from registry.example.com/edge-proxy:1.11.0 to registry.example.com/edge-proxy:1.12.0.\"}"}
+{"key": "0a9ad8c65e074ef575020a980ceaac1f", "text": "{\"kind\": \"cert_renewal\", \"ticket\": \"CHG-1225\", \"summary\": \"auth-gateway TLS certificate.not_after renewed from 2026-04-04 to 2028-03-17.\"}"}
+{"key": "03843dd45aabf83c32b017ce6dc983cc", "text": "{\"kind\": \"network_rule\", \"ticket\": \"none\", \"summary\": \"inventory-api ingress.allowed_cidrs gained 203.0.113.0/27, added to the existing 10.7.0.0/16, 203.0.113.32/28, 203.0.113.128/26.\"}"}
+{"key": "d5af1c3a168f37982b422c7ffc424835", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1226\", \"summary\": \"billing-worker replicas changed from 3 to 7.\"}"}
+{"key": "728c029952fc9a3cda433ac133387a0a", "text": "{\"kind\": \"cert_renewal\", \"ticket\": \"CHG-1228\", \"summary\": \"notify-svc TLS certificate.not_after renewed from 2027-07-28 to 2028-05-22.\"}"}
+{"key": "8794e7fab96bbb534ba66daf1f7b7eb5", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1230\", \"summary\": \"orders-api rollout.beta_ui_percent set from unset to 5.\"}"}
+{"key": "2f1a52f7d59404260d702466023ad45a", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1219\", \"summary\": \"billing-worker image bumped from registry.example.com/billing-worker:1.20.0 to registry.example.com/billing-worker:1.20.1.\"}"}
+{"key": "8d3ef4cbfe1f9e8a20498bb1a4378629", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1233\", \"summary\": \"orders-api role_bindings.operators gained <person-846478>, alongside <person-e7473a> and <person-217b10>.\"}"}
+{"key": "f66eb2703d033e27403d8714af54c1ec", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"orders-api rollout.beta_ui_percent raised from 5 to 25.\"}"}
+{"key": "98a6e92084e5679b199270b3f85f966a", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1235\", \"summary\": \"orders-api replicas changed from 2 to 4.\"}"}
+{"key": "8c06b5b1f95b02446874612df7703a3e", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1237\", \"summary\": \"notify-svc rollout.smart_retry_percent set from unset to 5.\"}"}
+{"key": "2cfc203145c9fc5c789ed1a5907f9021", "text": "{\"kind\": \"access_change\", \"ticket\": \"none\", \"summary\": \"search-svc role_bindings.readers removed <person-cc836c>, leaving <person-0dd741>, <person-ce727d>, <person-7351d5>.\"}"}
+{"key": "4869fb253e024f46dae6982916c8e59a", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1239\", \"summary\": \"search-svc image bumped from registry.example.com/search-svc:1.7.1 to registry.example.com/search-svc:1.7.2.\"}"}
+{"key": "255ff56ee0b6235dd6cf25cd6664cab9", "text": "{\"kind\": \"secret_rotation\", \"ticket\": \"CHG-1240\", \"summary\": \"billing-worker api_token secret rotated from [MASKED SECRET] to [MASKED SECRET].\"}"}
+{"key": "d3f34dacfbfb67f22c3df41412c43893", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"notify-svc rollout.smart_retry_percent raised from 5 to 25.\"}"}
+{"key": "63d2405c6f9e3c0a19868de1210902d0", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1241\", \"summary\": \"auth-gateway replicas changed from 3 to 7.\"}"}
+{"key": "0204e9db3de0cd82cb3c67452a5302cd", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1242\", \"summary\": \"auth-gateway image bumped from registry.example.com/auth-gateway:1.8.2 to registry.example.com/auth-gateway:1.8.3.\"}"}
+{"key": "69bbf6b7821cb9ed31cc671adb8a4b0e", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"orders-api rollout.beta_ui_percent raised from 25 to 50.\"}"}
+{"key": "4304e7f6f4e9043a52fceefdfa58e2f2", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"notify-svc rollout.smart_retry_percent raised from 25 to 50.\"}"}
+{"key": "931cf771441d0afc7ea59362b90b05e1", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1244\", \"summary\": \"reports-batch resources.cpu changed from 1500m to 2500m.\"}"}
+{"key": "06fb62f8a26088cafc390f343a518d11", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"none\", \"summary\": \"billing-worker timeouts.connect_ms lowered from 200 to 100.\"}"}
+{"key": "fc812a73beebeae1c452f9084fd73395", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1246\", \"summary\": \"profile-api rollout.fast_search_percent set from unset to 10.\"}"}
+{"key": "d7ca24c575de5b493b6905089e870954", "text": "{\"kind\": \"scaling\", \"ticket\": \"none\", \"summary\": \"media-cdn replicas reduced from 14 to 12.\"}"}
+{"key": "d66bc0933070cf253f14e319a59f2e47", "text": "{\"kind\": \"scaling\", \"ticket\": \"none\", \"summary\": \"inventory-api replicas reduced from 7 to 5.\"}"}
+{"key": "5e424776918227c792db302477a2b780", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1250\", \"summary\": \"media-cdn ingress.allowed_cidrs gained 192.0.2.128/26, added to the existing 10.5.0.0/16, 203.0.113.64/28, 198.51.100.64/26.\"}"}
+{"key": "ba6aa9e02e5e28f71923e936346a7a1a", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"CHG-1251\", \"summary\": \"reports-batch timeouts.retries raised from 2 to 3.\"}"}
+{"key": "8bfd06807ccf4048997175959266ba11", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1252\", \"summary\": \"billing-worker ingress.allowed_cidrs gained 198.51.100.0/27, added to the existing 10.3.0.0/16, 192.0.2.32/27, 192.0.2.64/27.\"}"}

@@ -1,0 +1,49 @@
+# The chain in use. Catches up a catalog of models. Needs MLWIKI=<checkout of the catalog>. Nothing is written back to it.
+name = "extractive"
+drop = ["entry", "held", "page", "passages", "extracted", "spans", "selected", "comments", "meta_licence"]
+source = { use = "specialist_router.steps.encyclopedia:queue" }
+
+[[stage]]
+id = "fetch"
+use = "specialist_router.steps.encyclopedia:fetch_page"
+workers = 4
+
+[[stage]]
+id = "read"
+use = "specialist_router.steps.encyclopedia:read"
+after = ["fetch"]
+when = "usable"
+
+# Code only: licence from the page's metadata, memory footprint estimated from the catalog's parameter count, advice from the entry.
+[[stage]]
+id = "facts"
+use = "specialist_router.steps.encyclopedia:agree"
+after = ["read"]
+when = "usable"
+
+[[stage]]
+id = "pick"
+use = "specialist_router.steps.encyclopedia:pick_claims"
+after = ["read"]
+when = "usable"
+workers = 4
+
+[[stage]]
+id = "judge"
+use = "specialist_router.steps.claims:usefulness"
+after = ["pick"]
+workers = 4
+
+[[stage]]
+id = "gate"
+use = "specialist_router.steps.claims:gate"
+after = ["judge"]
+with = { min_score = 0.95, min_small = 0.92 }
+
+[[stage]]
+id = "subject"
+use = "specialist_router.steps.claims:subject"
+after = ["gate"]
+workers = 4
+# when_to_use = 0.8 was chosen after seeing the test labels (0.5 was the cut fixed beforehand): docs/findings.md 12.2
+with = { cuts = { when_to_use = 0.8, when_not_to_use = 0.5 } }

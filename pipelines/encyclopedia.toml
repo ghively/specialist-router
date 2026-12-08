@@ -1,0 +1,87 @@
+# Catch up a catalog of models. Needs MLWIKI=<checkout of the catalog>. Nothing is written back to it.
+name = "encyclopedia"
+drop = ["entry", "held", "page", "passages", "extracted", "spans", "selected", "comments", "meta_licence"]
+source = { use = "specialist_router.steps.encyclopedia:queue" }
+
+[[stage]]
+id = "fetch"
+use = "specialist_router.steps.encyclopedia:fetch_page"
+workers = 4
+
+[[stage]]
+id = "read"
+use = "specialist_router.steps.encyclopedia:read"
+after = ["fetch"]
+when = "usable"
+
+[[stage]]
+id = "extract"
+use = "specialist_router.steps.encyclopedia:extract"
+after = ["read"]
+when = "usable"
+workers = 4
+
+[[stage]]
+id = "second-extract"
+use = "specialist_router.steps.encyclopedia:second_extract"
+after = ["read"]
+when = "usable"
+
+[[stage]]
+id = "facts"
+use = "specialist_router.steps.encyclopedia:agree"
+after = ["extract", "second-extract"]
+when = "usable"
+
+[[stage]]
+id = "discussions"
+use = "specialist_router.steps.encyclopedia:discussions"
+after = ["fetch"]
+when = "usable"
+unless = "held"
+workers = 3
+
+[[stage]]
+id = "quotes"
+use = "specialist_router.steps.encyclopedia:quotes"
+after = ["discussions"]
+when = "usable"
+unless = "held"
+
+[[stage]]
+id = "write"
+use = "specialist_router.steps.encyclopedia:compose_page"
+after = ["read"]
+when = "usable"
+unless = "held"
+workers = 4
+
+[[stage]]
+id = "written-claims"
+use = "specialist_router.steps.encyclopedia:written_claims"
+after = ["write"]
+when = "usable"
+unless = "held"
+
+[[stage]]
+id = "held-claims"
+use = "specialist_router.steps.encyclopedia:held_claims"
+after = ["read"]
+when = "held"
+
+[[stage]]
+id = "split"
+use = "specialist_router.steps.claims:split"
+after = ["written-claims", "held-claims"]
+
+[[stage]]
+id = "judge"
+use = "specialist_router.steps.claims:judge"
+after = ["split"]
+workers = 4
+
+[[stage]]
+id = "gate"
+use = "specialist_router.steps.claims:gate"
+after = ["judge"]
+with = { weights = "weights.json" }

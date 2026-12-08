@@ -1,0 +1,30 @@
+{"key": "6149736169e9a5172abaaba532970295", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1253\", \"summary\": \"profile-api: flags.async_writes changed from true to false, disabling the async writes feature.\"}"}
+{"key": "4b34bbfa8a22856127ad4c63f318b971", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1246\", \"summary\": \"profile-api: rollout.fast_search_percent raised from 10 to 50.\"}"}
+{"key": "7a65a833635f8e8a549a201f9be6640d", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"billing-worker: rollout.lazy_images_percent set from empty to 25.\"}"}
+{"key": "184a6892c63f876c2c60dc2e5519f5f3", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1254\", \"summary\": \"edge-proxy: image updated from registry.example.com/edge-proxy:1.12.0 to registry.example.com/edge-proxy:1.13.0.\"}"}
+{"key": "d266e3af2b4588c828365c3127c7bd38", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1246\", \"summary\": \"profile-api: rollout.fast_search_percent raised from 50 to 100.\"}"}
+{"key": "14f09fffc44e4c6c34865f68de54b416", "text": "{\"kind\": \"alert_threshold\", \"ticket\": \"CHG-1256\", \"summary\": \"reports-batch: alert thresholds.error_rate_pct lowered from 2.0 to 1.0.\"}"}
+{"key": "fe1e38195238642df017f85077854153", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1257\", \"summary\": \"media-cdn: <person-cc836c> added to role_bindings.operators.\"}"}
+{"key": "aef6bacbbe8fe38e8041b68d53f70010", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1258\", \"summary\": \"reports-batch: <person-deba63> removed from role_bindings.readers.\"}"}
+{"key": "844db7dad2d0ebc9249747bc03eefe70", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1260\", \"summary\": \"profile-api: replicas changed from 4 to 3.\"}"}
+{"key": "e16c7f2fd7a2c83a6222a5eeed4144a8", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1261\", \"summary\": \"reports-batch: resources.cpu raised from 2500m to 3500m.\"}"}
+{"key": "494bd8f8ace61c224981b2f692fac577", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1262\", \"summary\": \"media-cdn: image updated from registry.example.com/media-cdn:1.8.1 to registry.example.com/media-cdn:1.8.2.\"}"}
+{"key": "b652e94bfee8a74d2e13af07436abe2b", "text": "{\"kind\": \"alert_threshold\", \"ticket\": \"none\", \"summary\": \"auth-gateway: alert thresholds.latency_p99_ms lowered from 600 to 300.\"}"}
+{"key": "f8aa587170c6a3f716ae4fefcb6ec049", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"none\", \"summary\": \"billing-worker: rollout.lazy_images_percent raised from 25 to 100.\"}"}
+{"key": "9821206e097a5bcaff9fdf9a8f067aae", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1264\", \"summary\": \"inventory-api: <person-29f013> added to role_bindings.operators.\"}"}
+{"key": "3890355e777ca712899356460fe19908", "text": "{\"kind\": \"network_rule\", \"ticket\": \"none\", \"summary\": \"media-cdn: ingress.allowed_cidrs got a duplicate 192.0.2.128/26 entry; no new ranges were added or removed.\"}"}
+{"key": "aa049715136396c5326361c395db5f7f", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"CHG-1265\", \"summary\": \"notify-svc: timeouts.connect_ms changed from 1500 to 700.\"}"}
+{"key": "33f81961a8b6527ea677d636fc141104", "text": "{\"kind\": \"cert_renewal\", \"ticket\": \"CHG-1266\", \"summary\": \"search-svc: certificate.not_after renewed from 2026-09-08 to 2028-12-04.\"}"}
+{"key": "78e89742b99090d880731abeab4c46fb", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1267\", \"summary\": \"media-cdn: 203.0.113.32/28 added to ingress.allowed_cidrs.\"}"}
+{"key": "c4ad01388ea482cf0a0e22d47e25e185", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"none\", \"summary\": \"notify-svc: timeouts.request_ms lowered from 2000 to 1000.\"}"}
+{"key": "9276d9e1f215a65c45e9b9ed36ffa361", "text": "{\"kind\": \"secret_rotation\", \"ticket\": \"CHG-1270\", \"summary\": \"reports-batch: db_password rotated from [MASKED SECRET] to [MASKED SECRET].\"}"}
+{"key": "16094bcbb246c871e1dbde3dc30619e1", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1271\", \"summary\": \"billing-worker: resources.cpu raised from 1250m to 2250m.\"}"}
+{"key": "aaf3e790aed80d6415df4db2d6e90882", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1273\", \"summary\": \"search-svc: <person-bcafa0> added to role_bindings.operators.\"}"}
+{"key": "949249ce56aa6554ac2b0b9d83d74b40", "text": "{\"kind\": \"scaling\", \"ticket\": \"none\", \"summary\": \"auth-gateway: resources.cpu raised from 1500m to 2500m.\"}"}
+{"key": "5b63d1bd347489d847979df5deb28ffe", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1276\", \"summary\": \"orders-api: flags.fast_search changed from true to false, disabling the fast search feature.\"}"}
+{"key": "f0b477bc038c99b35b296390912ef7c6", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1282\", \"summary\": \"media-cdn: resources.cpu raised from 1500m to 1750m.\"}"}
+{"key": "086d6e0d728576c7141e38a59bb7e247", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1279\", \"summary\": \"auth-gateway: image updated from registry.example.com/auth-gateway:1.8.3 to registry.example.com/auth-gateway:1.8.4.\"}"}
+{"key": "e1f1f09b8c2463f230aa6a88218fba78", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1271\", \"summary\": \"billing-worker: resources.memory raised from 1024Mi to 2048Mi.\"}"}
+{"key": "f62a9879de62ea3d15271fd565c2bf6c", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1280\", \"summary\": \"reports-batch: image updated from registry.example.com/reports-batch:1.17.4 to registry.example.com/reports-batch:1.17.5.\"}"}
+{"key": "34e974cfa3acc0655013272feb87899e", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1278\", \"summary\": \"media-cdn: resources.memory raised from 256Mi to 512Mi.\"}"}
+{"key": "542ad52f87d287bdaed034a71c5e8bf2", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1282\", \"summary\": \"media-cdn: replicas raised from 12 to 16.\"}"}

@@ -1,0 +1,32 @@
+{"key": "3176f9110136d9e5b5ad471b2676c5e4", "text": "edge-proxy added <person-8a4a6d> to role_bindings.readers, which now lists <person-73bca2>, <person-cc836c>, <person-d1c6b5> and <person-8a4a6d>."}
+{"key": "994150e06dce3d6ee58df9bf83521014", "text": "{\"kind\": null, \"ticket\": \"CHG-1214\"}"}
+{"key": "5401e9bf2c62d71a465edb5d661581c2", "text": "billing-worker changed flags.bulk_export from true to false."}
+{"key": "12fc8a1b54598ffc4dd45d06d7b37c57", "text": "{\"kind\": null, \"ticket\": \"CHG-1224\"}"}
+{"key": "371d1efbb92d7395d562d1f96272aab2", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "2c38fa5eadeda49b916b6a8df53c69f1", "text": "inventory-api added 203.0.113.0/27 to ingress.allowed_cidrs, alongside the existing 10.7.0.0/16, 203.0.113.32/28 and 203.0.113.128/26."}
+{"key": "32cd5e148a855ad1a2fe5ffd8cbac333", "text": "{\"kind\": null, \"ticket\": \"CHG-1232\"}"}
+{"key": "3529da37d0a7d28e85bc504a149b5df4", "text": "{\"kind\": null, \"ticket\": \"CHG-1237\"}"}
+{"key": "50a0575a5d2a7db63176b6d13cfafc79", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "c1d3ca4efd1ad30d708e104ff06bf112", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "7bfe301f66b4f398a66c5547a69f93ae", "text": "{\"kind\": null, \"ticket\": \"CHG-1252\"}"}
+{"key": "2885f04b42650678510ddf75dbf93f7a", "text": "{\"kind\": null, \"ticket\": \"CHG-1253\"}"}
+{"key": "68c53762d14ecbc8944aa36f203ba064", "text": "{\"kind\": null, \"ticket\": \"CHG-1246\"}"}
+{"key": "045342b68136d490c68101c39d0564ad", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "9f367ad79a376c61d76ff824793b0b27", "text": "{\"kind\": null, \"ticket\": \"CHG-1261\"}"}
+{"key": "6a63b22b23583c4a4ccc0603b56ae547", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "e40928acb393a108234dcde55065a0de", "text": "media-cdn appended a duplicate 192.0.2.128/26 entry to ingress.allowed_cidrs; no new range was added or removed."}
+{"key": "8fde592a3abff89021d7d8712e92a4c2", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "d0f7235b5ead7438500c62a3645136c0", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "f50e6e7fc87bc49993aeee7ef0065731", "text": "orders-api removed <person-bcafa0> from role_bindings.readers, leaving <person-7351d5>, <person-deba63> and <person-f681a4>."}
+{"key": "e5f7888062f0a824ffca76e37c4a4053", "text": "search-svc added <person-f72e28> to role_bindings.readers, which now lists <person-0dd741>, <person-ce727d>, <person-7351d5> and <person-f72e28>."}
+{"key": "639f76f7db7cbfd674f8fe86252112e6", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "d1160b175c327c5ae351d8c4d9302ed2", "text": "{\"kind\": null, \"ticket\": \"CHG-1291\"}"}
+{"key": "d71ca3d92c9e0f027ca6fc3bef7cbb72", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "f434467ebec0a1a26740ee2d8087b04e", "text": "{\"kind\": null, \"ticket\": \"CHG-1292\"}"}
+{"key": "4d47f9b89a046acd8b8b6829d1b287ac", "text": "{\"kind\": null, \"ticket\": \"CHG-1296\"}"}
+{"key": "30fcc33df6b020c446589fe53343f2e3", "text": "{\"kind\": null, \"ticket\": \"CHG-1298\"}"}
+{"key": "77e84675c858edd6376d5431d46e2970", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "8f07968ae3a05fa4333b2dc5c90088a5", "text": "{\"service\": \"orders-api\", \"kind\": \"timeout_tuning\", \"key\": null, \"value\": null}"}
+{"key": "30c49395d9905d345a46d163e507ea57", "text": "{\"kind\": null, \"ticket\": \"CHG-1300\"}"}
+{"key": "0c2854af8846dbad23c1041522a9805f", "text": "{\"kind\": null, \"ticket\": \"CHG-1301\"}"}
+{"key": "c666b7fcdc81604f4f0c5a7b40f759db", "text": "{\"kind\": null, \"ticket\": \"CHG-1298\"}"}

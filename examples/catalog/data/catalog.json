@@ -1,0 +1,16 @@
+{
+ "Examples": {
+  "Speech to text": {
+   "entries": [
+    {
+     "name": "Tinyscribe",
+     "links": {"repo": "https://github.com/example/tinyscribe"},
+     "params": "40M",
+     "runs_on": ["cpu"],
+     "licence": "mit",
+     "popularity": 1
+    }
+   ]
+  }
+ }
+}

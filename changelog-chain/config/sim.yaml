@@ -1,0 +1,35 @@
+# Simulated language models. These numbers are ASSUMPTIONS, chosen to look like typical small
+# (1-4B) and large models on this kind of task. They let the pipeline run anywhere; they do not
+# measure anything. Replace them with a real run (mode: real) before you trust a quality number.
+small:
+  hidden_reasoning_tokens: 0
+  speed: {overhead_s: 0.3, prompt_tps: 250, gen_tps: 20}     # a 3B model on a modest CPU
+  read:
+    bad_json: 0.03
+    service_acc: {easy: 0.97, medium: 0.85, hard: 0.70, noise: 0.80}
+    kind_acc: {easy: 0.95, medium: 0.85, hard: 0.65, noise: 0.70}
+    value_acc: 0.95
+    invent_value: 0.05
+  write:
+    drop_fact: 0.07
+    invent_number: 0.03
+    too_long: 0.02
+large:
+  hidden_reasoning_tokens: 150      # large models think before answering, and you pay for it
+  speed: {overhead_s: 1.2, prompt_tps: 3000, gen_tps: 70}
+  read:
+    bad_json: 0.0
+    service_acc: {easy: 0.995, medium: 0.97, hard: 0.92, noise: 0.95}
+    kind_acc: {easy: 0.99, medium: 0.95, hard: 0.85, noise: 0.90}
+    value_acc: 0.99
+    invent_value: 0.0
+  write:
+    drop_fact: 0.01
+    invent_number: 0.005
+    too_long: 0.0
+  decide:            # set equal to `whole` on purpose, so the simulation does not assume the chain's answer
+    kind_acc: 0.98
+    ticket_acc: {easy: 0.98, medium: 0.92, hard: 0.82, no_ticket: 0.75}
+  whole:
+    kind_acc: 0.98
+    ticket_acc: {easy: 0.98, medium: 0.92, hard: 0.82, no_ticket: 0.75}

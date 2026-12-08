@@ -1,0 +1,30 @@
+{"key": "7148eb3d3f21f41475f4deec1f451ce5", "text": "{\"kind\": \"timeout_tuning\", \"ticket\": \"none\", \"summary\": \"edge-proxy: timeouts.retries changed from 3 to 4.\"}"}
+{"key": "8b2ed477b2631fbfb1d3e047ec9bdf00", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1028\", \"summary\": \"edge-proxy: rollout.async_writes_percent changed from 25 to 100.\"}"}
+{"key": "2ee031c3f078041f559eb2451d034335", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1022\", \"summary\": \"media-cdn: rollout.new_checkout_percent changed from 25 to 50.\"}"}
+{"key": "1141bf925d9e9b8bf514a93272e882fc", "text": "{\"kind\": \"dns_record\", \"ticket\": \"CHG-1035\", \"summary\": \"notify-svc: DNS records.api.target changed from lb-2.example.net to lb-1.example.net.\"}"}
+{"key": "c6c9226506de4f25d3184eb27d5ee3e8", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1036\", \"summary\": \"auth-gateway: image changed from registry.example.com/auth-gateway:1.7.0 to registry.example.com/auth-gateway:1.7.1.\"}"}
+{"key": "469e590558c93d9596659a4917448453", "text": "{\"kind\": \"alert_threshold\", \"ticket\": \"none\", \"summary\": \"search-svc: alert thresholds.error_rate_pct changed from 2.5 to 1.2.\"}"}
+{"key": "c37f0a0ff11f206cdd4765c731e73019", "text": "{\"kind\": \"dns_record\", \"ticket\": \"CHG-1038\", \"summary\": \"billing-worker: DNS records.api.target changed from lb-2.example.net to lb-8.example.net.\"}"}
+{"key": "17445fce6df8ff69d4687e272b224270", "text": "{\"kind\": \"alert_threshold\", \"ticket\": \"CHG-1039\", \"summary\": \"billing-worker: alert thresholds.error_rate_pct changed from 1.0 to 1.5.\"}"}
+{"key": "4a34febbd7d8a700d335a0ab952a462f", "text": "{\"kind\": \"access_change\", \"ticket\": \"none\", \"summary\": \"media-cdn: <person-ce727d> added to role_bindings.operators.\"}"}
+{"key": "7f41ff79875c6997504582cb9c857871", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1041\", \"summary\": \"inventory-api: image changed from registry.example.com/inventory-api:1.6.0 to registry.example.com/inventory-api:1.7.0.\"}"}
+{"key": "d54f0b7023d57266e1b7e844112cc6d6", "text": "{\"kind\": \"version_bump\", \"ticket\": \"none\", \"summary\": \"search-svc: image changed from registry.example.com/search-svc:1.6.0 to registry.example.com/search-svc:1.7.0.\"}"}
+{"key": "8cd33daae39c4c253d674b0567bfb6b0", "text": "{\"kind\": \"secret_rotation\", \"ticket\": \"CHG-1044\", \"summary\": \"orders-api: api_token rotated from [MASKED SECRET] to [MASKED SECRET].\"}"}
+{"key": "7544d58cd98c71282308afd659558be4", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1045\", \"summary\": \"reports-batch: resources.cpu changed from 500m to 1000m.\"}"}
+{"key": "9d42a1c141c29eed68475fadefbae569", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1046\", \"summary\": \"search-svc: <person-72530c> removed from role_bindings.operators.\"}"}
+{"key": "3ff3c2e6c065266a3bc76d982b0e7af5", "text": "{\"kind\": \"access_change\", \"ticket\": \"CHG-1048\", \"summary\": \"profile-api: <person-6301ad> removed from role_bindings.readers.\"}"}
+{"key": "5550a99e147a582a441d0e480d29456a", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1045\", \"summary\": \"reports-batch: resources.memory changed from 1024Mi to 2048Mi.\"}"}
+{"key": "9205f3526160a5dc6de0885164970177", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1050\", \"summary\": \"search-svc: rollout.async_writes_percent set from empty to 5.\"}"}
+{"key": "5ae138a57e63f735e8017cefdb4a7938", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1052\", \"summary\": \"edge-proxy: resources.cpu changed from 250m to 1250m.\"}"}
+{"key": "6608094f90d52cda1debdd236dfbd6fe", "text": "{\"kind\": \"dns_record\", \"ticket\": \"CHG-1054\", \"summary\": \"auth-gateway: DNS records.api.ttl changed from 600 to 3600.\"}"}
+{"key": "abb00e351fcdeb6fa72e4f761e4f4074", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1050\", \"summary\": \"search-svc: rollout.async_writes_percent changed from 5 to 25.\"}"}
+{"key": "a8e07c7b3d8283637253bdd456c5988d", "text": "{\"kind\": \"version_bump\", \"ticket\": \"none\", \"summary\": \"edge-proxy: image changed from registry.example.com/edge-proxy:1.7.4 to registry.example.com/edge-proxy:1.8.0.\"}"}
+{"key": "4f9403aa82e4c29617d44093a7e259da", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1055\", \"summary\": \"search-svc: flags.new_checkout changed from false to true.\"}"}
+{"key": "0fb161d0b6a8c14f96210cab65d67d88", "text": "{\"kind\": \"secret_rotation\", \"ticket\": \"CHG-1056\", \"summary\": \"edge-proxy: api_token rotated from [MASKED SECRET] to [MASKED SECRET].\"}"}
+{"key": "96cbcf3e22889b60567a9f4cb7507845", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1057\", \"summary\": \"billing-worker: image changed from registry.example.com/billing-worker:1.18.0 to registry.example.com/billing-worker:1.18.1.\"}"}
+{"key": "7b4a8018ae32a0af0e761ec5fdd21401", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1050\", \"summary\": \"search-svc: rollout.async_writes_percent changed from 25 to 50.\"}"}
+{"key": "a5874105e66d9da589496f8a8945e20e", "text": "{\"kind\": \"scaling\", \"ticket\": \"CHG-1059\", \"summary\": \"auth-gateway: resources.cpu changed from 500m to 1500m.\"}"}
+{"key": "80389f211989a2e80272ae78934bc735", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1060\", \"summary\": \"billing-worker: image changed from registry.example.com/billing-worker:1.18.1 to registry.example.com/billing-worker:1.18.2.\"}"}
+{"key": "5a849fd90175a8ae5242c9578bfbc41f", "text": "{\"kind\": \"feature_flag\", \"ticket\": \"CHG-1062\", \"summary\": \"media-cdn: flags.beta_ui changed from true to false.\"}"}
+{"key": "b4c38fc1b1ba9ac37c0b702c9e58f9b7", "text": "{\"kind\": \"version_bump\", \"ticket\": \"CHG-1063\", \"summary\": \"notify-svc: image changed from registry.example.com/notify-svc:1.2.7 to registry.example.com/notify-svc:1.2.8.\"}"}
+{"key": "e69efaca93230fe0962a70b2c0d24b1d", "text": "{\"kind\": \"network_rule\", \"ticket\": \"CHG-1064\", \"summary\": \"search-svc: 192.0.2.32/27 added to ingress.allowed_cidrs, alongside 10.1.0.0/16.\"}"}

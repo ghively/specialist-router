@@ -1,0 +1,77 @@
+# The change-log chain
+
+[Index](INDEX.md) · [Catalog chain](catalog-chain.md) · [Side by side](compare.md) · [Glossary](glossary.md)
+
+Code: [`changelog-chain/`](../changelog-chain/README.md). All of its data is synthetic.
+
+## What it is for
+
+Every change to a repository of service config becomes one plain sentence in a change log, tied to the ticket that asked for
+it. The question it tests: can small models and classic ones do most of that, calling a large model only when needed?
+
+## Data flow
+
+```
+ git commit ──> find change ──> mask secrets ──> classic models: kind? ticket?
+                                      ▲                │
+                 tickets ──> small reader (once each)  ├── sure ───────────────┐
+                                                       └── unsure ──> large ───┤
+                                                                               ▼
+                              change log <── leak check <── checks <── small writer
+                                  │                           │ fail twice
+                                  │                           └──> large model, then a template
+                                  ▼
+                       a person corrects a row ──> classic models learn
+```
+
+| Stage | Who | Gets | Adds | If its check fails |
+|---|---|---|---|---|
+| find the change | rules | git commits | which keys changed, old and new values | |
+| mask | rules | the change | secrets and emails replaced | checked again before writing |
+| read tickets | small model (3B) | one ticket | service, kind, key, value; cached | retry, then large model, then no fields |
+| name the kind | naive Bayes | the change | a set of plausible kinds | large model picks from the set |
+| pick the ticket | logistic ranker | change, open tickets, the reader's fields | a set of plausible tickets, including "none" | large model picks from at most 6 |
+| write | second small model (3B) | the masked change only | one sentence | retry with the reason, then large model, then a template |
+| leak check | rules | the sentence | permission to write | template sentence instead |
+| learn | classic models | a person's correction | updated models | |
+
+**How it decides it is sure:** conformal prediction. It records how surprised the model was on past labelled changes and keeps
+every answer that would not be more surprising than most of those. One answer left means act alone; several means ask.
+
+Step-by-step detail is in [`changelog-chain/docs/DESIGN.md`](../changelog-chain/docs/DESIGN.md).
+
+## The models
+
+| Job | Model in the recorded run |
+|---|---|
+| name the kind, rank tickets | naive Bayes and logistic regression (scikit-learn) |
+| read tickets | Qwen2.5 3B (its research licence restricts commercial use) |
+| write the sentence | Llama 3.2 3B |
+| when unsure, and the baseline | a large Claude model, standing in through a queue |
+
+## The harness
+
+`smchain` (`changelog-chain/src/smchain/`): `chain.py` is the chain, `checks.py` the contract each model answer must meet,
+`learner.py` the classic models, `bench.py` the three-way comparison. Models and their addresses are set in
+`config/chain.yaml`. It does not use the catalog chain's engine.
+
+## What was measured
+
+300 synthetic changes, run on a processor with no graphics card.
+
+| | Classic only | Chain | One large model |
+|---|---|---|---|
+| Right ticket | 70.0% | 91.3% | 89.7% |
+| Large-model calls | 0 | 177 | 300 |
+| Estimated cost per 1,000 changes | $0.00 | $2.97 | $8.02 |
+| Typical seconds per change | 0.0 | 11.9 | 4.2 (assumed) |
+
+Read the accuracy as a tie. The chain was cheaper and slower. The large model was a stand-in, so its cost and speed are worked
+out rather than billed or timed; it also got no history, while the chain learned after every change. A cheaper hosted model
+alone was not tried. Full numbers and limits: [the folder's README](../changelog-chain/README.md#results).
+
+## What it cannot do
+
+- Catch a sentence that passes every check and is still wrong; some do.
+- Recognise "no ticket" as well as the large model does.
+- Skip human review: the trust stages are designed, only the first is built.

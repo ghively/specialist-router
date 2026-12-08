@@ -1,0 +1,48 @@
+# How the chain runs. Copy this file and edit it for your own machines.
+#
+# mode: sim   runs everything with simulated language models (no GPU, no API key). The classic
+#             learner, the checks and the escalation logic are all real; LLM quality is assumed
+#             (see config/sim.yaml).
+# mode: real  calls the models below.
+mode: sim
+
+data:
+  events: 600          # how many config changes to generate
+  seed: 7
+
+chain:
+  alpha_kind: 0.10     # conformal error budget for naming the kind. Lower = asks the large model more often
+  alpha_ticket: 0.10   # same, for picking the ticket
+  min_history: 30      # labels needed before the classic model is allowed to act alone
+  max_ticket_options: 6
+  retry_small_once: true
+  trust_bar: 30        # right-alone changes in a row before a kind could skip human review
+
+# Each step can point at a different machine. Ollama, llama.cpp server, vLLM and LM Studio all
+# speak the OpenAI chat API, so base_url is all that changes between boxes.
+models:
+  reader:              # small model A: reads each ticket once into fields
+    backend: openai_compat
+    base_url: http://localhost:11434/v1
+    model: qwen2.5:3b    # Qwen Research License: restricts commercial use. Check before using at work
+    tier: small
+  writer:              # small model B: writes each change as one plain-English sentence
+    backend: openai_compat
+    base_url: http://localhost:11434/v1
+    model: llama3.2:3b
+    tier: small
+  large:               # only called when a check fails, and as the single-model baseline
+    backend: anthropic
+    model: claude-opus-5-5
+    effort: low
+    tier: large
+
+# US dollars per million tokens. Check current prices before you quote a result.
+prices:
+  claude-opus-5-5: {input: 4.00, output: 20.00}
+  sim-large: {input: 4.00, output: 20.00}
+
+# Small models run on your own hardware: their cost is electricity while they work.
+local_compute:
+  watts: 35            # a mini PC under load
+  usd_per_kwh: 0.15

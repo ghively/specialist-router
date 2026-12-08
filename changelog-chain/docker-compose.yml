@@ -1,0 +1,18 @@
+# Two small-model servers and a runner on one host. Untested starting point; see docs/DEPLOY.md.
+services:
+  reader:
+    image: ollama/ollama:latest
+    volumes: [ollama-reader:/root/.ollama]
+  writer:
+    image: ollama/ollama:latest
+    volumes: [ollama-writer:/root/.ollama]
+  runner:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: [.:/app]
+    entrypoint: ["sh", "-c", "pip install -q -e '.[anthropic]' && exec \"$@\"", "--"]
+    command: ["smchain", "--help"]
+    depends_on: [reader, writer]
+volumes:
+  ollama-reader:
+  ollama-writer:

@@ -1,0 +1,871 @@
+{
+ "run": {
+  "mode": "sim",
+  "events": 581,
+  "tickets": 612,
+  "models": {
+   "reader": "qwen2.5:3b",
+   "writer": "llama3.2:3b",
+   "large": "claude-opus-5-5"
+  },
+  "when": "2026-12-05 00:16 UTC",
+  "trust_bar": 30
+ },
+ "classic": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.2302,
+    "sure_rate": 0.4179,
+    "right_when_sure": 0.7857,
+    "sure_rows": 28,
+    "expected_changes": 67251
+   },
+   "feature_flag": {
+    "share": 0.2199,
+    "sure_rate": 0.6406,
+    "right_when_sure": 0.9024,
+    "sure_rows": 41,
+    "expected_changes": 1511
+   },
+   "version_bump": {
+    "share": 0.1409,
+    "sure_rate": 0.6341,
+    "right_when_sure": 1.0,
+    "sure_rows": 26,
+    "expected_changes": 336
+   },
+   "timeout_tuning": {
+    "share": 0.0722,
+    "sure_rate": 0.6667,
+    "right_when_sure": 0.9286,
+    "sure_rows": 14,
+    "expected_changes": 2396
+   },
+   "access_change": {
+    "share": 0.0962,
+    "sure_rate": 0.7143,
+    "right_when_sure": 1.0,
+    "sure_rows": 20,
+    "expected_changes": 436
+   },
+   "network_rule": {
+    "share": 0.0928,
+    "sure_rate": 0.5926,
+    "right_when_sure": 0.875,
+    "sure_rows": 16,
+    "expected_changes": 7846
+   },
+   "secret_rotation": {
+    "share": 0.0378,
+    "sure_rate": 0.8182,
+    "right_when_sure": 1.0,
+    "sure_rows": 9,
+    "expected_changes": 970
+   },
+   "alert_threshold": {
+    "share": 0.0653,
+    "sure_rate": 0.5789,
+    "right_when_sure": 1.0,
+    "sure_rows": 11,
+    "expected_changes": 794
+   },
+   "dns_record": {
+    "share": 0.0275,
+    "sure_rate": 0.25,
+    "right_when_sure": 0.5,
+    "sure_rows": 2,
+    "expected_changes": null
+   },
+   "cert_renewal": {
+    "share": 0.0172,
+    "sure_rate": 0.4,
+    "right_when_sure": 1.0,
+    "sure_rows": 2,
+    "expected_changes": null
+   }
+  },
+  "n": 581,
+  "kind_acc": 0.9742,
+  "ticket_acc": 0.7625,
+  "both_right": 0.759,
+  "ticket_acc_by_difficulty": {
+   "easy": 0.943,
+   "medium": 0.7306,
+   "hard": 0.6929,
+   "no_ticket": 0.4706
+  },
+  "kind_acc_by_kind": {
+   "scaling": 0.9835,
+   "feature_flag": 0.984,
+   "version_bump": 0.9888,
+   "timeout_tuning": 0.9545,
+   "access_change": 0.9818,
+   "network_rule": 0.9811,
+   "secret_rotation": 0.9231,
+   "alert_threshold": 0.973,
+   "dns_record": 0.875,
+   "cert_renewal": 0.9333
+  },
+  "rare_kind_acc": 0.9032,
+  "cold_first_100": {
+   "kind_acc": 0.85,
+   "ticket_acc": 0.5,
+   "escalation": 0.0
+  },
+  "warm_second_half": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.8247,
+   "escalation": 0.0
+  },
+  "summary_passes_checks": 1.0,
+  "summary_written_by": {
+   "small": 0,
+   "large": 0,
+   "template": 581
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 0.0,
+  "acted_alone_and_right": 0.3941,
+  "right_when_sure": 0.9424,
+  "latency_s": {
+   "p50": 0.0,
+   "p95": 0.0,
+   "total": 0.0,
+   "ticket_reading_total": 0,
+   "p50_with_reading": 0.0,
+   "p95_with_reading": 0.0,
+   "mean_with_reading": 0.0
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 0,
+    "small_out": 0,
+    "large_in": 0,
+    "large_out": 0
+   },
+   "calls": {
+    "small": 0,
+    "large": 0
+   },
+   "usd_large_api": 0.0,
+   "usd_local_power": 0.0,
+   "usd_total": 0.0,
+   "small_seconds": 0.0,
+   "large_seconds": 0.0
+  },
+  "usd_per_1000_changes": 0.0,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": 511,
+   "timeout_tuning": null,
+   "access_change": 577,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.4,
+    "kind_acc": 0.72,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.6,
+    "kind_acc": 0.98,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.76,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.76,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 301,
+    "to": 350,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 351,
+    "to": 400,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 401,
+    "to": 450,
+    "ticket_acc": 0.8,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 451,
+    "to": 500,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 501,
+    "to": 550,
+    "ticket_acc": 0.76,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 551,
+    "to": 581,
+    "ticket_acc": 0.9355,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   }
+  ],
+  "sure_rows": 243
+ },
+ "chain": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.2302,
+    "sure_rate": 0.6866,
+    "right_when_sure": 0.8478,
+    "sure_rows": 46,
+    "expected_changes": 5846
+   },
+   "feature_flag": {
+    "share": 0.2199,
+    "sure_rate": 0.7656,
+    "right_when_sure": 0.9184,
+    "sure_rows": 49,
+    "expected_changes": 863
+   },
+   "version_bump": {
+    "share": 0.1409,
+    "sure_rate": 0.7805,
+    "right_when_sure": 0.9375,
+    "sure_rows": 32,
+    "expected_changes": 863
+   },
+   "timeout_tuning": {
+    "share": 0.0722,
+    "sure_rate": 0.8571,
+    "right_when_sure": 0.8889,
+    "sure_rows": 18,
+    "expected_changes": 4836
+   },
+   "access_change": {
+    "share": 0.0962,
+    "sure_rate": 0.8929,
+    "right_when_sure": 0.92,
+    "sure_rows": 25,
+    "expected_changes": 1630
+   },
+   "network_rule": {
+    "share": 0.0928,
+    "sure_rate": 0.8148,
+    "right_when_sure": 0.9545,
+    "sure_rows": 22,
+    "expected_changes": 885
+   },
+   "secret_rotation": {
+    "share": 0.0378,
+    "sure_rate": 1.0,
+    "right_when_sure": 0.9091,
+    "sure_rows": 11,
+    "expected_changes": 4786
+   },
+   "alert_threshold": {
+    "share": 0.0653,
+    "sure_rate": 0.7895,
+    "right_when_sure": 0.8667,
+    "sure_rows": 15,
+    "expected_changes": 10494
+   },
+   "dns_record": {
+    "share": 0.0275,
+    "sure_rate": 0.75,
+    "right_when_sure": 0.8333,
+    "sure_rows": 6,
+    "expected_changes": 68855
+   },
+   "cert_renewal": {
+    "share": 0.0172,
+    "sure_rate": 0.6,
+    "right_when_sure": 1.0,
+    "sure_rows": 3,
+    "expected_changes": null
+   }
+  },
+  "n": 581,
+  "kind_acc": 0.9983,
+  "ticket_acc": 0.8812,
+  "both_right": 0.8795,
+  "ticket_acc_by_difficulty": {
+   "easy": 0.9948,
+   "medium": 0.886,
+   "hard": 0.8346,
+   "no_ticket": 0.6324
+  },
+  "kind_acc_by_kind": {
+   "scaling": 1.0,
+   "feature_flag": 0.992,
+   "version_bump": 1.0,
+   "timeout_tuning": 1.0,
+   "access_change": 1.0,
+   "network_rule": 1.0,
+   "secret_rotation": 1.0,
+   "alert_threshold": 1.0,
+   "dns_record": 1.0,
+   "cert_renewal": 1.0
+  },
+  "rare_kind_acc": 1.0,
+  "cold_first_100": {
+   "kind_acc": 0.99,
+   "ticket_acc": 0.89,
+   "escalation": 1.0
+  },
+  "warm_second_half": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.8694,
+   "escalation": 0.2199
+  },
+  "summary_passes_checks": 1.0,
+  "summary_written_by": {
+   "small": 571,
+   "large": 10,
+   "template": 0
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 0.4165,
+  "acted_alone_and_right": 0.5491,
+  "right_when_sure": 0.9204,
+  "latency_s": {
+   "p50": 2.02,
+   "p95": 6.6,
+   "total": 2021.9,
+   "ticket_reading_total": 1951.7,
+   "p50_with_reading": 5.32,
+   "p95_with_reading": 14.83,
+   "mean_with_reading": 6.84
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 399759,
+    "small_out": 22067,
+    "large_in": 104687,
+    "large_out": 39122
+   },
+   "calls": {
+    "small": 1278,
+    "large": 245
+   },
+   "usd_large_api": 1.2012,
+   "usd_local_power": 0.0045,
+   "usd_total": 1.2057,
+   "small_seconds": 3085.8,
+   "large_seconds": 887.8
+  },
+  "usd_per_1000_changes": 2.075,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": null,
+   "timeout_tuning": null,
+   "access_change": null,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.88,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.5454
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.9,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.5098
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.92,
+    "kind_acc": 1.0,
+    "escalation": 0.5,
+    "usd_per_100": 0.2342
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.92,
+    "kind_acc": 1.0,
+    "escalation": 0.44,
+    "usd_per_100": 0.207
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.88,
+    "kind_acc": 1.0,
+    "escalation": 0.44,
+    "usd_per_100": 0.208
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 0.22,
+    "usd_per_100": 0.1048
+   },
+   {
+    "from": 301,
+    "to": 350,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 0.3,
+    "usd_per_100": 0.1404
+   },
+   {
+    "from": 351,
+    "to": 400,
+    "ticket_acc": 0.92,
+    "kind_acc": 1.0,
+    "escalation": 0.36,
+    "usd_per_100": 0.1748
+   },
+   {
+    "from": 401,
+    "to": 450,
+    "ticket_acc": 0.88,
+    "kind_acc": 1.0,
+    "escalation": 0.16,
+    "usd_per_100": 0.0824
+   },
+   {
+    "from": 451,
+    "to": 500,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 0.12,
+    "usd_per_100": 0.0568
+   },
+   {
+    "from": 501,
+    "to": 550,
+    "ticket_acc": 0.78,
+    "kind_acc": 1.0,
+    "escalation": 0.2,
+    "usd_per_100": 0.094
+   },
+   {
+    "from": 551,
+    "to": 581,
+    "ticket_acc": 0.9355,
+    "kind_acc": 1.0,
+    "escalation": 0.1613,
+    "usd_per_100": 0.0874
+   }
+  ],
+  "sure_rows": 339
+ },
+ "large": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.2302,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "feature_flag": {
+    "share": 0.2199,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "version_bump": {
+    "share": 0.1409,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "timeout_tuning": {
+    "share": 0.0722,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "access_change": {
+    "share": 0.0962,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "network_rule": {
+    "share": 0.0928,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "secret_rotation": {
+    "share": 0.0378,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "alert_threshold": {
+    "share": 0.0653,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "dns_record": {
+    "share": 0.0275,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "cert_renewal": {
+    "share": 0.0172,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   }
+  },
+  "n": 581,
+  "kind_acc": 0.9811,
+  "ticket_acc": 0.8812,
+  "both_right": 0.8675,
+  "ticket_acc_by_difficulty": {
+   "easy": 1.0,
+   "medium": 0.8705,
+   "hard": 0.7953,
+   "no_ticket": 0.7353
+  },
+  "kind_acc_by_kind": {
+   "scaling": 0.9917,
+   "feature_flag": 0.96,
+   "version_bump": 1.0,
+   "timeout_tuning": 0.9545,
+   "access_change": 1.0,
+   "network_rule": 0.9623,
+   "secret_rotation": 1.0,
+   "alert_threshold": 0.973,
+   "dns_record": 1.0,
+   "cert_renewal": 1.0
+  },
+  "rare_kind_acc": 1.0,
+  "cold_first_100": {
+   "kind_acc": 0.99,
+   "ticket_acc": 0.83,
+   "escalation": 1.0
+  },
+  "warm_second_half": {
+   "kind_acc": 0.9759,
+   "ticket_acc": 0.8866,
+   "escalation": 1.0
+  },
+  "summary_passes_checks": 0.9914,
+  "summary_written_by": {
+   "small": 0,
+   "large": 581,
+   "template": 0
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 1.0,
+  "acted_alone_and_right": 0.0,
+  "right_when_sure": null,
+  "latency_s": {
+   "p50": 4.12,
+   "p95": 4.19,
+   "total": 2392.0,
+   "ticket_reading_total": 0,
+   "p50_with_reading": 4.12,
+   "p95_with_reading": 4.19,
+   "mean_with_reading": 4.12
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 0,
+    "small_out": 0,
+    "large_in": 634800,
+    "large_out": 103821
+   },
+   "calls": {
+    "small": 0,
+    "large": 581
+   },
+   "usd_large_api": 4.6156,
+   "usd_local_power": 0.0,
+   "usd_total": 4.6156,
+   "small_seconds": 0.0,
+   "large_seconds": 2392.0
+  },
+  "usd_per_1000_changes": 7.944,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": null,
+   "timeout_tuning": null,
+   "access_change": null,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.8,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.7476
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.8094
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.94,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.8062
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.86,
+    "kind_acc": 0.96,
+    "escalation": 1.0,
+    "usd_per_100": 0.7834
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.88,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.803
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.94,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.7936
+   },
+   {
+    "from": 301,
+    "to": 350,
+    "ticket_acc": 0.84,
+    "kind_acc": 0.94,
+    "escalation": 1.0,
+    "usd_per_100": 0.7714
+   },
+   {
+    "from": 351,
+    "to": 400,
+    "ticket_acc": 0.96,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.8142
+   },
+   {
+    "from": 401,
+    "to": 450,
+    "ticket_acc": 0.88,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.8376
+   },
+   {
+    "from": 451,
+    "to": 500,
+    "ticket_acc": 0.88,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.7944
+   },
+   {
+    "from": 501,
+    "to": 550,
+    "ticket_acc": 0.82,
+    "kind_acc": 0.98,
+    "escalation": 1.0,
+    "usd_per_100": 0.7942
+   },
+   {
+    "from": 551,
+    "to": 581,
+    "ticket_acc": 0.9355,
+    "kind_acc": 0.9677,
+    "escalation": 1.0,
+    "usd_per_100": 0.7677
+   }
+  ],
+  "sure_rows": 0
+ },
+ "chain_loses": [
+  {
+   "where": "Changes that have no ticket",
+   "chain": 63.2,
+   "large": 73.5,
+   "gap": 10.3,
+   "unit": "pts"
+  },
+  {
+   "where": "Slowest 5% of changes (seconds, ticket reading counted)",
+   "chain": 14.83,
+   "large": 4.19,
+   "gap": 10.64,
+   "unit": "s"
+  },
+  {
+   "where": "Slowest 5% of changes (seconds, ticket reading not counted)",
+   "chain": 6.6,
+   "large": 4.19,
+   "gap": 2.41,
+   "unit": "s"
+  },
+  {
+   "where": "Typical change (seconds, ticket reading counted)",
+   "chain": 5.32,
+   "large": 4.12,
+   "gap": 1.2,
+   "unit": "s"
+  }
+ ],
+ "alpha_sweep": [
+  {
+   "alpha": 0.02,
+   "ticket_acc": 0.9071,
+   "kind_acc": 0.9862,
+   "escalation": 0.8709,
+   "right_when_sure": 0.96,
+   "usd_per_1000": 4.513,
+   "kinds_trusted": 0
+  },
+  {
+   "alpha": 0.05,
+   "ticket_acc": 0.9053,
+   "kind_acc": 0.9966,
+   "escalation": 0.6213,
+   "right_when_sure": 0.9591,
+   "usd_per_1000": 3.15,
+   "kinds_trusted": 0
+  },
+  {
+   "alpha": 0.1,
+   "ticket_acc": 0.8812,
+   "kind_acc": 0.9983,
+   "escalation": 0.4165,
+   "right_when_sure": 0.9204,
+   "usd_per_1000": 2.075,
+   "kinds_trusted": 0
+  },
+  {
+   "alpha": 0.2,
+   "ticket_acc": 0.8485,
+   "kind_acc": 0.9966,
+   "escalation": 0.2203,
+   "right_when_sure": 0.8565,
+   "usd_per_1000": 1.089,
+   "kinds_trusted": 1
+  },
+  {
+   "alpha": 0.3,
+   "ticket_acc": 0.8348,
+   "kind_acc": 0.9931,
+   "escalation": 0.117,
+   "right_when_sure": 0.8343,
+   "usd_per_1000": 0.591,
+   "kinds_trusted": 1
+  }
+ ],
+ "kinds": {
+  "scaling": "Scaling (replicas, CPU, memory)",
+  "feature_flag": "Feature flag or rollout",
+  "version_bump": "Image version bump",
+  "timeout_tuning": "Timeout or retry tuning",
+  "access_change": "Access granted or removed",
+  "network_rule": "Network allow-list or port",
+  "secret_rotation": "Secret or credential rotated",
+  "alert_threshold": "Alert threshold",
+  "dns_record": "DNS record",
+  "cert_renewal": "TLS certificate renewal"
+ }
+}

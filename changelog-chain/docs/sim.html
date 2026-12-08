@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small models first: a learning change log</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfaf8; --surface-1: #ffffff; --surface-2: #f3f1ed; --border: #e2ded6;
+  --text-primary: #191919; --text-secondary: #5c5c5c; --text-muted: #8a8a8a;
+  --accent: #257de0;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --rule: #6b7280; --classic: #00a888; --small: #257de0; --large: #e76624;
+  --grid: #ebe8e2; --warn-bg: #fff6e0; --warn-ink: #6b4a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface-1: #191919; --surface-2: #232323; --border: #333;
+    --text-primary: #efefef; --text-secondary: #b0b0b0; --text-muted: #8a8a8a;
+    --accent: #338ced;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --rule: #9ca3af; --classic: #00a888; --small: #338ced; --large: #e76624;
+    --grid: #2a2a2a; --warn-bg: #2d2412; --warn-ink: #f2d49b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 56px 0 8px; }
+h3 { font-size: 1.02rem; margin: 0 0 4px; }
+p { margin: 0 0 12px; color: var(--text-secondary); max-width: 68ch; }
+p.lead { font-size: 1.12rem; color: var(--text-primary); }
+code, pre { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.banner { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 0.95rem; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; color: #fff; vertical-align: middle; }
+.tag.rule { background: var(--rule); } .tag.classic { background: var(--classic); }
+.tag.small { background: var(--small); } .tag.large { background: var(--large); }
+.row-example { font-family: ui-monospace, monospace; font-size: 0.85rem; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+/* pipeline */
+.pipe { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 12px; }
+.pipe button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 8px;
+  padding: 8px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.pipe button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.step-body dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+.step-body dt { color: var(--text-muted); font-size: 0.85rem; }
+.step-body dd { margin: 0; }
+.nav { display: flex; gap: 8px; margin-top: 14px; }
+button.btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); border-radius: 8px;
+  padding: 7px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+button.btn:hover { border-color: var(--accent); }
+button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* teach */
+.teach-change { font-family: ui-monospace, monospace; font-size: 1rem; padding: 12px; background: var(--surface-2); border-radius: 8px; margin: 10px 0; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.verdict { margin: 12px 0 6px; font-weight: 600; }
+.bars { display: grid; gap: 4px; margin-top: 8px; }
+.bars .b { display: grid; grid-template-columns: 120px 1fr 48px; align-items: center; gap: 8px; font-size: 0.85rem; }
+.bars .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bars .fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; font-size: 0.9rem; color: var(--text-secondary); }
+.stats b { color: var(--text-primary); font-size: 1.1rem; display: block; }
+label.slider { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px; }
+/* charts */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.chart h3 { font-size: 0.95rem; }
+.chart .sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+svg .val { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 10; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+ul.loses li { margin-bottom: 8px; color: var(--text-secondary); }
+ul.loses b { color: var(--text-primary); }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.stage .n { font-size: 0.8rem; color: var(--text-muted); }
+footer { margin-top: 64px; font-size: 0.85rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Small models first, a large model only when a check fails</h1>
+<p class="lead">Every change to a repository of service config becomes one plain sentence in a change log, tied to the ticket that asked for it. A chain of cheap steps does the work. The expensive model is called only when a cheap step fails a check or is not sure.</p>
+<div id="simBanner" class="banner" hidden></div>
+
+<h2>The job</h2>
+<p>Teams change config all day: replica counts, feature flags, timeouts, firewall rules, secrets. Someone later asks "what changed on the orders service last Tuesday, and why?" The answer is spread across commits and tickets. This project writes the answer as it happens, one row per change:</p>
+<div class="row-example">evt-00412 · orders-api · deploy.yaml · "orders-api now runs 6 replicas instead of 4." · Scaling · CHG-1187 · sure</div>
+<p style="margin-top:12px">All data here is made up: ten invented services, invented tickets, example.com addresses. Nothing comes from a real company.</p>
+
+<h2>Three kinds of model</h2>
+<p>Each kind does the step it is best at.</p>
+<div class="grid3">
+  <div class="card"><h3><span class="tag classic">Classic</span> Online learners</h3><p>Naive Bayes names the kind of change. A logistic ranker picks the ticket. No language model. They learn from every row a person corrects, in milliseconds, on a laptop.</p></div>
+  <div class="card"><h3><span class="tag small">Small LLM</span> Reader and writer</h3><p>A 3B-parameter model reads each ticket once into fields, and another writes the sentence. They run on modest machines through any OpenAI-compatible server, such as Ollama.</p></div>
+  <div class="card"><h3><span class="tag large">Large</span> The fallback</h3><p>Called only when a check fails or the classic model is not sure. It gets a narrowed question, not the whole job. It is also the one-model baseline the chain is measured against.</p></div>
+</div>
+
+<h2>The chain, one step at a time</h2>
+<p>Click a step. Plain rules sit between the models, so every model output is checked before anything is written.</p>
+<div class="pipe" id="pipe" role="group" aria-label="Chain steps"></div>
+<div class="card step-body" id="stepBody" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="prev">Back</button><button class="btn primary" id="next">Next step</button></div>
+
+<h2>Teach the classic model yourself</h2>
+<p>This is the classic model, running in your browser. It starts knowing nothing. For each change, pick the right kind. It shows its guess and whether it is sure enough to act alone. When it is not sure, the chain would ask the large model.</p>
+<div class="card">
+  <div style="color:var(--text-muted);font-size:.85rem">Change <span id="tN">1</span></div>
+  <div class="teach-change" id="tChange"></div>
+  <div class="verdict" id="tVerdict"></div>
+  <div class="bars" id="tBars"></div>
+  <p style="margin:14px 0 8px">What kind of change is it?</p>
+  <div class="kinds" id="tKinds"></div>
+  <label class="slider">Sure means at least <input type="range" id="tThr" min="50" max="99" value="85"> <span id="tThrV">85%</span></label>
+  <div class="stats">
+    <div><b id="sSeen">0</b>changes labelled</div>
+    <div><b id="sRight">-</b>guessed right, last 10</div>
+    <div><b id="sAsk">-</b>would ask the large model, last 10</div>
+    <div><b id="sStreak">0</b>right in a row</div>
+  </div>
+</div>
+
+<h2>Results</h2>
+<p id="resultsIntro"></p>
+<div class="legend" id="modeLegend"></div>
+<div class="charts">
+  <div class="card chart"><h3>Ticket picked right</h3><div class="sub">Higher is better</div><div id="cAcc"></div></div>
+  <div class="card chart"><h3>Cost per 1,000 changes</h3><div class="sub">Lower is better</div><div id="cCost"></div></div>
+</div>
+<div class="card chart" style="margin-top:14px"><h3>The chain learns: how often it still calls the large model</h3><div class="sub">Each point is 50 changes, in the order they happened</div><div id="cCurve"></div><div class="legend" id="curveLegend"></div></div>
+<div class="card" style="margin-top:14px;overflow-x:auto"><table id="tbl"></table></div>
+
+<h2>Where the small chain loses</h2>
+<ul class="loses" id="loses"></ul>
+
+<h2>From watching to trusted</h2>
+<p>The chain does not take over on day one. Each kind of change earns trust on its own, after a run of suggestions a person approved without an edit. Today only stage 1 and the counting are built; stages 2 and 3 are a design.</p>
+<div class="stages">
+  <div class="card stage"><div class="n">Stage 1</div><h3>Watch</h3><p>The chain fills every row. A person checks each one and types the right ticket. The classic models learn from that.</p></div>
+  <div class="card stage"><div class="n">Stage 2 (design, not built)</div><h3>Suggest</h3><p>The person would only confirm or fix, with rows the chain marks "sure" listed first.</p></div>
+  <div class="card stage"><div class="n">Stage 3 (design, not built)</div><h3>Trusted</h3><p>A kind that passed its bar would be written without review, with spot checks. Others would keep asking.</p></div>
+</div>
+<div class="card" style="margin-top:14px">
+  <label class="slider">Config changes per working day <input type="range" id="perDay" min="5" max="200" value="40"> <b id="perDayV">40</b></label>
+  <div id="autonomy" style="margin-top:10px"></div>
+</div>
+
+<h2>Run it yourself</h2>
+<p>The demo needs Python and nothing else. It makes the data, runs all three ways and builds a page like this one at <code>results/latest/demo.html</code>.</p>
+<pre>git clone https://github.com/ghively/specialist-router
+cd specialist-router/changelog-chain
+python -m pip install -e .
+smchain demo</pre>
+<p>For real numbers, point <code>config/chain.yaml</code> at your own small models and a Claude key, then run <code>smchain bench --mode real --limit 100</code>.</p>
+
+<footer>Inspired by a general pattern for learning from human labels, not by any company's system. Every service, ticket, person and address on this page is invented.</footer>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const M = {"run":{"mode":"sim","events":581,"tickets":612,"models":{"reader":"qwen2.5:3b","writer":"llama3.2:3b","large":"claude-opus-5-5"},"when":"2026-12-05 00:16 UTC","trust_bar":30},"classic":{"trust_estimate":{"scaling":{"share":0.2302,"sure_rate":0.4179,"right_when_sure":0.7857,"sure_rows":28,"expected_changes":67251},"feature_flag":{"share":0.2199,"sure_rate":0.6406,"right_when_sure":0.9024,"sure_rows":41,"expected_changes":1511},"version_bump":{"share":0.1409,"sure_rate":0.6341,"right_when_sure":1.0,"sure_rows":26,"expected_changes":336},"timeout_tuning":{"share":0.0722,"sure_rate":0.6667,"right_when_sure":0.9286,"sure_rows":14,"expected_changes":2396},"access_change":{"share":0.0962,"sure_rate":0.7143,"right_when_sure":1.0,"sure_rows":20,"expected_changes":436},"network_rule":{"share":0.0928,"sure_rate":0.5926,"right_when_sure":0.875,"sure_rows":16,"expected_changes":7846},"secret_rotation":{"share":0.0378,"sure_rate":0.8182,"right_when_sure":1.0,"sure_rows":9,"expected_changes":970},"alert_threshold":{"share":0.0653,"sure_rate":0.5789,"right_when_sure":1.0,"sure_rows":11,"expected_changes":794},"dns_record":{"share":0.0275,"sure_rate":0.25,"right_when_sure":0.5,"sure_rows":2,"expected_changes":null},"cert_renewal":{"share":0.0172,"sure_rate":0.4,"right_when_sure":1.0,"sure_rows":2,"expected_changes":null}},"n":581,"kind_acc":0.9742,"ticket_acc":0.7625,"both_right":0.759,"ticket_acc_by_difficulty":{"easy":0.943,"medium":0.7306,"hard":0.6929,"no_ticket":0.4706},"rare_kind_acc":0.9032,"cold_first_100":{"kind_acc":0.85,"ticket_acc":0.5,"escalation":0.0},"warm_second_half":{"kind_acc":1.0,"ticket_acc":0.8247,"escalation":0.0},"summary_passes_checks":1.0,"summary_written_by":{"small":0,"large":0,"template":581},"leaks_in_written_rows":0,"writes_blocked_by_leak_check":0,"escalation_rate":0.0,"acted_alone_and_right":0.3941,"right_when_sure":0.9424,"latency_s":{"p50":0.0,"p95":0.0,"total":0.0,"ticket_reading_total":0,"p50_with_reading":0.0,"p95_with_reading":0.0,"mean_with_reading":0.0},"cost":{"tokens":{"small_in":0,"small_out":0,"large_in":0,"large_out":0},"calls":{"small":0,"large":0},"usd_large_api":0.0,"usd_local_power":0.0,"usd_total":0.0,"small_seconds":0.0,"large_seconds":0.0},"usd_per_1000_changes":0.0,"trust_gate_reached_at":{"scaling":null,"feature_flag":null,"version_bump":511,"timeout_tuning":null,"access_change":577,"network_rule":null,"secret_rotation":null,"alert_threshold":null,"dns_record":null,"cert_renewal":null},"curve":[{"from":1,"to":50,"ticket_acc":0.4,"kind_acc":0.72,"escalation":0.0,"usd_per_100":0.0},{"from":51,"to":100,"ticket_acc":0.6,"kind_acc":0.98,"escalation":0.0,"usd_per_100":0.0},{"from":101,"to":150,"ticket_acc":0.76,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":151,"to":200,"ticket_acc":0.84,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":201,"to":250,"ticket_acc":0.84,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":251,"to":300,"ticket_acc":0.76,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":301,"to":350,"ticket_acc":0.84,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":351,"to":400,"ticket_acc":0.84,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":401,"to":450,"ticket_acc":0.8,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":451,"to":500,"ticket_acc":0.84,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":501,"to":550,"ticket_acc":0.76,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0},{"from":551,"to":581,"ticket_acc":0.9355,"kind_acc":1.0,"escalation":0.0,"usd_per_100":0.0}],"sure_rows":243},"chain":{"trust_estimate":{"scaling":{"share":0.2302,"sure_rate":0.6866,"right_when_sure":0.8478,"sure_rows":46,"expected_changes":5846},"feature_flag":{"share":0.2199,"sure_rate":0.7656,"right_when_sure":0.9184,"sure_rows":49,"expected_changes":863},"version_bump":{"share":0.1409,"sure_rate":0.7805,"right_when_sure":0.9375,"sure_rows":32,"expected_changes":863},"timeout_tuning":{"share":0.0722,"sure_rate":0.8571,"right_when_sure":0.8889,"sure_rows":18,"expected_changes":4836},"access_change":{"share":0.0962,"sure_rate":0.8929,"right_when_sure":0.92,"sure_rows":25,"expected_changes":1630},"network_rule":{"share":0.0928,"sure_rate":0.8148,"right_when_sure":0.9545,"sure_rows":22,"expected_changes":885},"secret_rotation":{"share":0.0378,"sure_rate":1.0,"right_when_sure":0.9091,"sure_rows":11,"expected_changes":4786},"alert_threshold":{"share":0.0653,"sure_rate":0.7895,"right_when_sure":0.8667,"sure_rows":15,"expected_changes":10494},"dns_record":{"share":0.0275,"sure_rate":0.75,"right_when_sure":0.8333,"sure_rows":6,"expected_changes":68855},"cert_renewal":{"share":0.0172,"sure_rate":0.6,"right_when_sure":1.0,"sure_rows":3,"expected_changes":null}},"n":581,"kind_acc":0.9983,"ticket_acc":0.8812,"both_right":0.8795,"ticket_acc_by_difficulty":{"easy":0.9948,"medium":0.886,"hard":0.8346,"no_ticket":0.6324},"rare_kind_acc":1.0,"cold_first_100":{"kind_acc":0.99,"ticket_acc":0.89,"escalation":1.0},"warm_second_half":{"kind_acc":1.0,"ticket_acc":0.8694,"escalation":0.2199},"summary_passes_checks":1.0,"summary_written_by":{"small":571,"large":10,"template":0},"leaks_in_written_rows":0,"writes_blocked_by_leak_check":0,"escalation_rate":0.4165,"acted_alone_and_right":0.5491,"right_when_sure":0.9204,"latency_s":{"p50":2.02,"p95":6.6,"total":2021.9,"ticket_reading_total":1951.7,"p50_with_reading":5.32,"p95_with_reading":14.83,"mean_with_reading":6.84},"cost":{"tokens":{"small_in":399759,"small_out":22067,"large_in":104687,"large_out":39122},"calls":{"small":1278,"large":245},"usd_large_api":1.2012,"usd_local_power":0.0045,"usd_total":1.2057,"small_seconds":3085.8,"large_seconds":887.8},"usd_per_1000_changes":2.075,"trust_gate_reached_at":{"scaling":null,"feature_flag":null,"version_bump":null,"timeout_tuning":null,"access_change":null,"network_rule":null,"secret_rotation":null,"alert_threshold":null,"dns_record":null,"cert_renewal":null},"curve":[{"from":1,"to":50,"ticket_acc":0.88,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.5454},{"from":51,"to":100,"ticket_acc":0.9,"kind_acc":1.0,"escalation":1.0,"usd_per_100":0.5098},{"from":101,"to":150,"ticket_acc":0.92,"kind_acc":1.0,"escalation":0.5,"usd_per_100":0.2342},{"from":151,"to":200,"ticket_acc":0.92,"kind_acc":1.0,"escalation":0.44,"usd_per_100":0.207},{"from":201,"to":250,"ticket_acc":0.88,"kind_acc":1.0,"escalation":0.44,"usd_per_100":0.208},{"from":251,"to":300,"ticket_acc":0.86,"kind_acc":1.0,"escalation":0.22,"usd_per_100":0.1048},{"from":301,"to":350,"ticket_acc":0.86,"kind_acc":1.0,"escalation":0.3,"usd_per_100":0.1404},{"from":351,"to":400,"ticket_acc":0.92,"kind_acc":1.0,"escalation":0.36,"usd_per_100":0.1748},{"from":401,"to":450,"ticket_acc":0.88,"kind_acc":1.0,"escalation":0.16,"usd_per_100":0.0824},{"from":451,"to":500,"ticket_acc":0.86,"kind_acc":1.0,"escalation":0.12,"usd_per_100":0.0568},{"from":501,"to":550,"ticket_acc":0.78,"kind_acc":1.0,"escalation":0.2,"usd_per_100":0.094},{"from":551,"to":581,"ticket_acc":0.9355,"kind_acc":1.0,"escalation":0.1613,"usd_per_100":0.0874}],"sure_rows":339},"large":{"trust_estimate":{"scaling":{"share":0.2302,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"feature_flag":{"share":0.2199,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"version_bump":{"share":0.1409,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"timeout_tuning":{"share":0.0722,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"access_change":{"share":0.0962,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"network_rule":{"share":0.0928,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"secret_rotation":{"share":0.0378,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"alert_threshold":{"share":0.0653,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"dns_record":{"share":0.0275,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null},"cert_renewal":{"share":0.0172,"sure_rate":0.0,"right_when_sure":null,"sure_rows":0,"expected_changes":null}},"n":581,"kind_acc":0.9811,"ticket_acc":0.8812,"both_right":0.8675,"ticket_acc_by_difficulty":{"easy":1.0,"medium":0.8705,"hard":0.7953,"no_ticket":0.7353},"rare_kind_acc":1.0,"cold_first_100":{"kind_acc":0.99,"ticket_acc":0.83,"escalation":1.0},"warm_second_half":{"kind_acc":0.9759,"ticket_acc":0.8866,"escalation":1.0},"summary_passes_checks":0.9914,"summary_written_by":{"small":0,"large":581,"template":0},"leaks_in_written_rows":0,"writes_blocked_by_leak_check":0,"escalation_rate":1.0,"acted_alone_and_right":0.0,"right_when_sure":null,"latency_s":{"p50":4.12,"p95":4.19,"total":2392.0,"ticket_reading_total":0,"p50_with_reading":4.12,"p95_with_reading":4.19,"mean_with_reading":4.12},"cost":{"tokens":{"small_in":0,"small_out":0,"large_in":634800,"large_out":103821},"calls":{"small":0,"large":581},"usd_large_api":4.6156,"usd_local_power":0.0,"usd_total":4.6156,"small_seconds":0.0,"large_seconds":2392.0},"usd_per_1000_changes":7.944,"trust_gate_reached_at":{"scaling":null,"feature_flag":null,"version_bump":null,"timeout_tuning":null,"access_change":null,"network_rule":null,"secret_rotation":null,"alert_threshold":null,"dns_record":null,"cert_renewal":null},"curve":[{"from":1,"to":50,"ticket_acc":0.8,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.7476},{"from":51,"to":100,"ticket_acc":0.86,"kind_acc":1.0,"escalation":1.0,"usd_per_100":0.8094},{"from":101,"to":150,"ticket_acc":0.94,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.8062},{"from":151,"to":200,"ticket_acc":0.86,"kind_acc":0.96,"escalation":1.0,"usd_per_100":0.7834},{"from":201,"to":250,"ticket_acc":0.88,"kind_acc":1.0,"escalation":1.0,"usd_per_100":0.803},{"from":251,"to":300,"ticket_acc":0.94,"kind_acc":1.0,"escalation":1.0,"usd_per_100":0.7936},{"from":301,"to":350,"ticket_acc":0.84,"kind_acc":0.94,"escalation":1.0,"usd_per_100":0.7714},{"from":351,"to":400,"ticket_acc":0.96,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.8142},{"from":401,"to":450,"ticket_acc":0.88,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.8376},{"from":451,"to":500,"ticket_acc":0.88,"kind_acc":1.0,"escalation":1.0,"usd_per_100":0.7944},{"from":501,"to":550,"ticket_acc":0.82,"kind_acc":0.98,"escalation":1.0,"usd_per_100":0.7942},{"from":551,"to":581,"ticket_acc":0.9355,"kind_acc":0.9677,"escalation":1.0,"usd_per_100":0.7677}],"sure_rows":0},"chain_loses":[{"where":"Changes that have no ticket","chain":63.2,"large":73.5,"gap":10.3,"unit":"pts"},{"where":"Slowest 5% of changes (seconds, ticket reading counted)","chain":14.83,"large":4.19,"gap":10.64,"unit":"s"},{"where":"Slowest 5% of changes (seconds, ticket reading not counted)","chain":6.6,"large":4.19,"gap":2.41,"unit":"s"},{"where":"Typical change (seconds, ticket reading counted)","chain":5.32,"large":4.12,"gap":1.2,"unit":"s"}],"alpha_sweep":[{"alpha":0.02,"ticket_acc":0.9071,"kind_acc":0.9862,"escalation":0.8709,"right_when_sure":0.96,"usd_per_1000":4.513,"kinds_trusted":0},{"alpha":0.05,"ticket_acc":0.9053,"kind_acc":0.9966,"escalation":0.6213,"right_when_sure":0.9591,"usd_per_1000":3.15,"kinds_trusted":0},{"alpha":0.1,"ticket_acc":0.8812,"kind_acc":0.9983,"escalation":0.4165,"right_when_sure":0.9204,"usd_per_1000":2.075,"kinds_trusted":0},{"alpha":0.2,"ticket_acc":0.8485,"kind_acc":0.9966,"escalation":0.2203,"right_when_sure":0.8565,"usd_per_1000":1.089,"kinds_trusted":1},{"alpha":0.3,"ticket_acc":0.8348,"kind_acc":0.9931,"escalation":0.117,"right_when_sure":0.8343,"usd_per_1000":0.591,"kinds_trusted":1}],"kinds":{"scaling":"Scaling (replicas, CPU, memory)","feature_flag":"Feature flag or rollout","version_bump":"Image version bump","timeout_tuning":"Timeout or retry tuning","access_change":"Access granted or removed","network_rule":"Network allow-list or port","secret_rotation":"Secret or credential rotated","alert_threshold":"Alert threshold","dns_record":"DNS record","cert_renewal":"TLS certificate renewal"}};
+const $ = id => document.getElementById(id);
+const pct = x => x == null ? "n/a" : (x * 100).toFixed(1) + "%";
+const usd = x => x == null ? "n/a" : (x >= 0.1 ? "$" + x.toFixed(2) : "$" + x.toFixed(4));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------------------------------------------------------------- the chain walkthrough */
+const STEPS = [
+  {who:"rule", name:"Find the change", what:"Read each new commit in the config repo and diff the YAML key by key.", check:"None needed: it is plain code.", ex:"services/orders-api/deploy.yaml: replicas 4 → 6"},
+  {who:"rule", name:"Mask", what:"Replace secrets with [MASKED SECRET] and emails with a stable pseudonym, before any model sees the text.", check:"A leak check runs again before every write.", ex:"db_password: tok_9f… → [MASKED SECRET]"},
+  {who:"small", name:"Read tickets", what:"A small model turns each open ticket into fields: service, kind, key, value. Once per ticket, not per change.", check:"Valid JSON, a known service, and every value must appear in the ticket text. One retry, then the large model.", ex:"CHG-1187 → {service: orders-api, kind: scaling, value: 6}"},
+  {who:"classic", name:"Name the kind", what:"Naive Bayes over the file, keys and value shapes picks one of ten kinds.", check:"Conformal set: if more than one kind is plausible, it is not sure.", ex:"deploy.yaml + replicas + number → Scaling (one plausible kind)"},
+  {who:"classic", name:"Pick the ticket", what:"A logistic ranker scores open tickets against the change, using the ticket fields, learned word pairs and a 'no ticket' option.", check:"Conformal set: one candidate means act alone.", ex:"CHG-1187 0.91, CHG-1180 0.04, none 0.03"},
+  {who:"small", name:"Write the sentence", what:"A small model writes one plain sentence about the change.", check:"Names the service, states the new values, under 45 words, no invented numbers, direction matches, no leaks. One retry with the reason.", ex:"orders-api now runs 6 replicas instead of 4."},
+  {who:"large", name:"Escalate", what:"Only for a step that failed its check or was not sure. The large model gets the narrowed options, not the whole job.", check:"The same checks apply to its answer.", ex:"Kind: Scaling or Version bump? Ticket: CHG-1187, CHG-1191 or none?"},
+  {who:"rule", name:"Write and learn", what:"Write the row. When a person types the right ticket, the classic models learn from it.", check:"Final leak check. Rows approved as-is are counted per kind.", ex:"row written · label CHG-1187 · ranker updated"},
+];
+const WHO = {rule:["Rule","--rule"], classic:["Classic model","--classic"], small:["Small LLM","--small"], large:["Large model","--large"]};
+let step = 0;
+function drawPipe() {
+  $("pipe").innerHTML = STEPS.map((s, i) =>
+    `<button aria-pressed="${i === step}" data-i="${i}"><span class="dot" style="background:var(${WHO[s.who][1]})"></span>${i + 1}. ${esc(s.name)}</button>`).join("");
+  const s = STEPS[step];
+  $("stepBody").innerHTML = `<h3>${step + 1}. ${esc(s.name)} <span class="tag ${s.who}">${WHO[s.who][0]}</span></h3>
+    <dl><dt>What it does</dt><dd>${esc(s.what)}</dd><dt>How it is checked</dt><dd>${esc(s.check)}</dd>
+    <dt>Example</dt><dd><code>${esc(s.ex)}</code></dd></dl>`;
+  $("prev").disabled = step === 0; $("next").textContent = step === STEPS.length - 1 ? "Start over" : "Next step";
+}
+$("pipe").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { step = +b.dataset.i; drawPipe(); } });
+$("prev").onclick = () => { step = Math.max(0, step - 1); drawPipe(); };
+$("next").onclick = () => { step = (step + 1) % STEPS.length; drawPipe(); };
+drawPipe();
+
+/* ---------------------------------------------------------------- teach it yourself: naive Bayes */
+const KINDS = {scaling:"Scaling", flag:"Feature flag", version:"Version bump", timeout:"Timeout"};
+const SVC = ["orders-api","search-svc","auth-gateway","billing-worker","notify-svc","media-cdn","profile-api"];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const n = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const GEN = {
+  scaling: () => { const s = pick(SVC), k = pick(["replicas","min_replicas","max_replicas"]), a = n(2, 8); return [`${s}/deploy.yaml  ${k}: ${a} → ${a + n(1, 4)}`]; },
+  flag: () => { const s = pick(SVC), f = pick(["new_checkout","dark_mode","fast_search","beta_export","smart_retry"]), on = Math.random() < .5;
+    return [`${s}/flags.yaml  ${f}.enabled: ${on} → ${!on}`, `${s}/flags.yaml  ${f}.rollout_pct: ${n(0,5)*10} → ${n(5,10)*10}`][n(0,1)]; },
+  version: () => { const s = pick(SVC), a = n(1, 3), b = n(0, 9); return [`${s}/deploy.yaml  image: ${s}:${a}.${b}.${n(0,9)} → ${s}:${a}.${b + 1}.0`]; },
+  timeout: () => { const s = pick(SVC), k = pick(["read_timeout_ms","connect_timeout_ms","retry.max_attempts","idle_timeout_s"]), a = n(2, 30) * 100;
+    return [`${s}/deploy.yaml  ${k}: ${a} → ${a + n(-10, 20) * 50}`]; },
+};
+const tok = t => {
+  const out = [];
+  t.toLowerCase().replace(/(\d+)/g, " num ").split(/[^a-z_]+/).forEach(w => { if (w) { out.push(w); w.split("_").forEach(p => p && p !== w && out.push(p)); } });
+  if (/\d+\.\d+\.\d+/.test(t)) out.push("SEMVER");
+  if (/true|false/.test(t)) out.push("BOOL");
+  return out;
+};
+const NB = { counts: {}, totals: {}, docs: {}, vocab: new Set(), n: 0 };
+function nbLearn(text, k) {
+  NB.counts[k] ||= {}; NB.totals[k] ||= 0; NB.docs[k] = (NB.docs[k] || 0) + 1; NB.n++;
+  for (const w of tok(text)) { NB.counts[k][w] = (NB.counts[k][w] || 0) + 1; NB.totals[k]++; NB.vocab.add(w); }
+}
+function nbProba(text) {
+  const ks = Object.keys(KINDS), V = NB.vocab.size + 1, lp = {};
+  for (const k of ks) {
+    lp[k] = Math.log(((NB.docs[k] || 0) + 1) / (NB.n + ks.length));
+    for (const w of tok(text)) lp[k] += Math.log((((NB.counts[k] || {})[w] || 0) + 0.5) / ((NB.totals[k] || 0) + 0.5 * V));
+  }
+  const mx = Math.max(...Object.values(lp)); let z = 0;
+  for (const k of ks) { lp[k] = Math.exp(lp[k] - mx); z += lp[k]; }
+  for (const k of ks) lp[k] /= z;
+  return lp;
+}
+let cur, history = [], streak = 0;
+function nextChange() {
+  const k = pick(Object.keys(KINDS)); cur = {text: GEN[k]()[0], truth: k}; cur.p = nbProba(cur.text);
+  $("tN").textContent = history.length + 1; $("tChange").textContent = cur.text; drawTeach();
+}
+function drawTeach() {
+  const thr = +$("tThr").value / 100, ks = Object.keys(KINDS).sort((a, b) => cur.p[b] - cur.p[a]), top = ks[0];
+  const sure = cur.p[top] >= thr && NB.n > 0;
+  $("tVerdict").innerHTML = NB.n === 0 ? "No guess yet: the model has seen nothing. The chain would ask the large model."
+    : `Guess: ${KINDS[top]} · ${sure ? "sure, would act alone" : "not sure, would ask the large model"}`;
+  $("tBars").innerHTML = ks.map(k => `<div class="b"><span>${KINDS[k]}</span><span class="track"><span class="fill" style="width:${(cur.p[k] * 100).toFixed(1)}%"></span></span><span>${(cur.p[k] * 100).toFixed(0)}%</span></div>`).join("");
+  $("tKinds").innerHTML = Object.entries(KINDS).map(([k, v]) => `<button class="btn" data-k="${k}">${v}</button>`).join("");
+  cur.sure = sure; cur.guess = top;
+}
+$("tKinds").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const right = NB.n > 0 && cur.guess === b.dataset.k;
+  history.push({right, ask: !cur.sure}); streak = right ? streak + 1 : 0;
+  nbLearn(cur.text, b.dataset.k);
+  const last = history.slice(-10);
+  $("sSeen").textContent = history.length; $("sStreak").textContent = streak;
+  $("sRight").textContent = Math.round(100 * last.filter(h => h.right).length / last.length) + "%";
+  $("sAsk").textContent = Math.round(100 * last.filter(h => h.ask).length / last.length) + "%";
+  nextChange();
+});
+$("tThr").oninput = () => { $("tThrV").textContent = $("tThr").value + "%"; drawTeach(); };
+nextChange();
+
+/* ---------------------------------------------------------------- charts */
+const STAND_IN = !!M && M.run.mode !== "sim" && (M.run.stand_in || []).includes("large");
+const MODES = [["classic", "Classic only (no LLM)", "--series-3"], ["chain", "Small-model chain", "--series-1"], ["large", "One large model" + (STAND_IN ? " (stand-in)" : ""), "--series-2"]]
+  .filter(m => M && M[m[0]]);
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+function legend(el, items) { el.innerHTML = items.map(([label, v]) => `<span><span class="dot" style="background:var(${v})"></span>${esc(label)}</span>`).join(""); }
+
+function barChart(el, items, fmt) {
+  const W = 320, H = 190, pad = {l: 8, r: 8, t: 22, b: 30}, max = Math.max(...items.map(i => i.v)) * 1.1 || 1;
+  const bw = Math.min(56, (W - pad.l - pad.r) / items.length - 18), step = (W - pad.l - pad.r) / items.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="bar chart">`;
+  s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}" stroke="var(--border)"/>`;
+  items.forEach((it, i) => {
+    const h = (H - pad.t - pad.b) * it.v / max, x = pad.l + step * i + (step - bw) / 2, y = H - pad.b - h;
+    if (h >= 4) s += `<path d="M${x},${H - pad.b} V${y + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${H - pad.b} Z" fill="var(${it.c})"/>`;
+    else if (h > 0) s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="var(${it.c})"/>`;
+    s += `<text class="val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${fmt(it.v)}</text>`;
+    s += `<text x="${x + bw / 2}" y="${H - pad.b + 16}" text-anchor="middle">${esc(it.short)}</text>`;
+    s += `<rect x="${pad.l + step * i}" y="${pad.t - 20}" width="${step}" height="${H - pad.b - pad.t + 20}" fill="transparent" data-tip="${esc(it.label + ": " + fmt(it.v))}"/>`;
+  });
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll("[data-tip]").forEach(r => { r.onmousemove = e => showTip(e, r.dataset.tip); r.onmouseleave = hideTip; });
+}
+
+function lineChart(el, curve, series) {
+  const W = 760, H = 230, pad = {l: 40, r: 70, t: 14, b: 30};
+  const x = i => pad.l + (W - pad.l - pad.r) * (curve.length === 1 ? 0 : i / (curve.length - 1));
+  const y = v => pad.t + (H - pad.t - pad.b) * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="learning curve">`;
+  [0, .25, .5, .75, 1].forEach(g => s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${pad.l - 6}" y="${y(g) + 4}" text-anchor="end">${g * 100}%</text>`);
+  curve.forEach((c, i) => { if (i % Math.ceil(curve.length / 8) === 0 || i === curve.length - 1) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${c.to}</text>`; });
+  for (const [key, label, v] of series) {
+    const pts = curve.map((c, i) => `${x(i)},${y(c[key])}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="var(${v})" stroke-width="2" stroke-linejoin="round"/>`;
+    curve.forEach((c, i) => s += `<circle cx="${x(i)}" cy="${y(c[key])}" r="4" fill="var(${v})" stroke="var(--surface-1)" stroke-width="2"/>`);
+    const last = curve[curve.length - 1];
+    s += `<text x="${x(curve.length - 1) + 8}" y="${y(last[key]) + 4}">${esc(label)}</text>`;
+  }
+  s += `<line id="xh" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--text-muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${pad.l}" y="${pad.t}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b}" fill="transparent" id="hit"/>`;
+  el.innerHTML = s + "</svg>";
+  const svg = el.querySelector("svg"), hit = svg.querySelector("#hit"), xh = svg.querySelector("#xh");
+  hit.onmousemove = e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(curve.length - 1, Math.round((px - pad.l) / ((W - pad.l - pad.r) / Math.max(1, curve.length - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    showTip(e, `Changes ${curve[i].from}-${curve[i].to}<br>` + series.map(([k, l]) => `${esc(l)}: ${pct(curve[i][k])}`).join("<br>"));
+  };
+  hit.onmouseleave = () => { xh.setAttribute("visibility", "hidden"); hideTip(); };
+}
+
+if (M) {
+  const sim = M.run.mode === "sim";
+  const part = sim ? [] : (M.run.simulated || []);
+  if (part.length) { $("simBanner").hidden = false;
+    $("simBanner").textContent = `Partly simulated: ${part.join(", ")} ran on assumed error rates; the other models are real. Numbers that depend on a simulated model are a dry run.`; }
+  const stand = sim ? [] : (M.run.stand_in || []);
+  if (stand.length && !part.length) { $("simBanner").hidden = false;
+    $("simBanner").textContent = `The large model is a large Claude model that answered every large-model prompt without the answer key, without API calls. Accuracy is measured. Its cost is estimated tokens priced at published API rates, and its seconds use an assumed API speed; the chain's large-model calls are counted the same way. The exact model ID and harness were not recorded, the prompts were answered in batches sharing one context rather than as independent calls, and keeping the answer key out of reach was by instruction only. The small models are real and timed on a 4-core CPU.`; }
+  if (sim) { $("simBanner").hidden = false;
+    $("simBanner").textContent = "These results used simulated language models. The classic models, checks, masking and escalation ran for real, but every language-model answer came from assumed error rates. Read the chain and large-model numbers as a dry run of the method, not as evidence about any real model."; }
+  $("resultsIntro").textContent = `${M.run.events} changes and ${M.run.tickets} tickets, processed in order. The classic models and the chain answer a change, then learn the right answer before the next one. That assumes every row is labelled, correctly and at once. The one-large-model baseline does not learn and gets no history.`;
+  legend($("modeLegend"), MODES.map(m => [m[1], m[2]]));
+  const shortName = {classic: "Classic", chain: "Chain", large: STAND_IN ? "Stand-in" : "Large"};
+  barChart($("cAcc"), MODES.map(m => ({v: M[m[0]].ticket_acc, c: m[2], short: shortName[m[0]], label: m[1]})), pct);
+  barChart($("cCost"), MODES.map(m => ({v: M[m[0]].usd_per_1000_changes, c: m[2], short: shortName[m[0]], label: m[1]})), usd);
+  if (M.chain) {
+    lineChart($("cCurve"), M.chain.curve, [["escalation", "Called large model", "--series-2"], ["ticket_acc", "Ticket right", "--series-1"]]);
+    legend($("curveLegend"), [["Called large model", "--series-2"], ["Ticket right", "--series-1"]]);
+  }
+  const R = [
+    ["Ticket picked right", m => pct(m.ticket_acc)], ["Kind named right", m => pct(m.kind_acc)],
+    ["Ticket right on hard tickets", m => pct(m.ticket_acc_by_difficulty.hard)],
+    ["Sentence passes every check", m => pct(m.summary_passes_checks)],
+    ["Secrets or emails in the log", m => String(m.leaks_in_written_rows)],
+    ["Changes that called the large model", m => pct(m.escalation_rate)],
+    ["Cost per 1,000 changes", m => usd(m.usd_per_1000_changes)],
+    ["Typical seconds per change, ticket reading not counted" + (sim ? " (simulated)" : ""), m => String(m.latency_s.p50)],
+    ["Typical seconds per change, ticket reading counted" + (sim ? " (simulated)" : ""), m => String(m.latency_s.p50_with_reading)],
+  ];
+  $("tbl").innerHTML = `<thead><tr><th></th>${MODES.map(m => `<th class="num">${esc(m[1])}</th>`).join("")}</tr></thead><tbody>` +
+    R.map(([l, f]) => `<tr><td>${esc(l)}</td>${MODES.map(m => `<td class="num">${esc(f(M[m[0]]))}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  const loses = (M.chain_loses || []).map(x => x.unit === "pts" ? `<li><b>${esc(x.where)}:</b> chain ${x.chain}%, large model ${x.large}%.</li>`
+    : x.unit === "$" ? `<li><b>${esc(x.where)}:</b> chain ${usd(x.chain)}, large model ${usd(x.large)}.</li>`
+    : `<li><b>${esc(x.where)}:</b> chain ${x.chain} s, large model ${x.large} s.</li>`);
+  loses.push("<li><b>Cold start:</b> until people have labelled a few dozen changes, the classic models are rarely sure, so nearly every change goes to the large model. The chain saves the least then, and can be slightly less accurate than the large model alone.</li>");
+  loses.push("<li><b>Readability is not measured:</b> passing the checks does not make a sentence true or readable. Some small-model sentences state things that did not happen.</li>");
+  loses.push("<li><b>Checks only catch what they test:</b> a small model can be wrong in a way no check looks for, and that row goes out unflagged.</li>");
+  loses.push("<li><b>Speed on a CPU:</b> a small model on a modest machine can take several seconds per sentence. Fine for a change log, wrong for anything a person waits on.</li>");
+  $("loses").innerHTML = loses.join("");
+
+  /* time to autonomy: estimated from the run */
+  const est = (M.chain && M.chain.trust_estimate) || {};
+  const drawAuto = () => {
+    const perDay = +$("perDay").value; $("perDayV").textContent = perDay;
+    const rows = Object.entries(est).map(([k, e]) => [M.kinds[k], e]).sort((a, b) => (a[1].expected_changes ?? 1e12) - (b[1].expected_changes ?? 1e12));
+    $("autonomy").innerHTML = `<table><thead><tr><th>Kind of change</th><th class="num">Right when sure</th><th class="num">Changes to earn trust (estimate)</th><th class="num">Working days at this pace</th></tr></thead><tbody>` +
+      rows.map(([name, e]) => `<tr><td>${esc(name)}</td><td class="num">${pct(e.right_when_sure)}</td><td class="num">${e.expected_changes == null ? "too few to say" : e.expected_changes.toLocaleString()}</td><td class="num">${e.expected_changes == null ? "-" : Math.max(1, Math.ceil(e.expected_changes / perDay)).toLocaleString()}</td></tr>`).join("") +
+      `</tbody></table><p style="margin-top:10px;font-size:.85rem">Bar: ${M.run.trust_bar || 30} sure answers in a row approved without an edit, for that kind. A kind that is right 92% of the time when sure needs hundreds of changes to string 30 together, and one right 85% of the time needs thousands. That is on purpose: the bar keeps a kind from going unattended on luck. Rare kinds take longest because they come up least.</p>`;
+  };
+  $("perDay").oninput = drawAuto; drawAuto();
+} else {
+  $("resultsIntro").textContent = "No results yet. Run smchain demo to fill this section.";
+}
+</script>
+</body>
+</html>

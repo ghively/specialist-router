@@ -1,0 +1,40 @@
+# Unit tests only: no test talks to a real model, so no GPU, key or weights are needed.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pipx run uv==0.13.12 run --frozen python -m unittest discover -s tests -v
+
+  changelog-chain:
+    name: Change-log chain
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    defaults:
+      run: {working-directory: changelog-chain}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "${{ matrix.python }}"}
+      - run: python -m pip install -e '.[dev,anthropic]'
+      - run: python -m pytest -q
+      - name: The demo runs from a clean checkout
+        run: smchain demo --out results/ci --page /tmp/index.html

@@ -1,0 +1,47 @@
+{"key": "9495bc1bf1f50799ba08f0de0bc143ac", "text": "{\"kind\": \"version_bump\", \"ticket\": null}"}
+{"key": "70b9c71d6dbf7e09fc190c1947195af1", "text": "{\"kind\": null, \"ticket\": \"CHG-1108\"}"}
+{"key": "0f85b27bbce232ccace2b464a446752b", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "3de3f64eca5e53946f3302a7bbf5900d", "text": "{\"kind\": null, \"ticket\": \"CHG-1104\"}"}
+{"key": "7bd8dc68b4ed56e5921325b7530b238d", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "fabafaa4bd191ded8985744c7f73550a", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "bd06d7c4d810d6e6cf4697ad48169716", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "7c85e1b2bf9ad91f38d27191ee8abfaf", "text": "{\"kind\": null, \"ticket\": \"CHG-1117\"}"}
+{"key": "25c3152222f9492a5d3a800df86af982", "text": "{\"kind\": null, \"ticket\": \"CHG-1119\"}"}
+{"key": "1769e4356679e9df15d68d3decb81452", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "b031f27daa3f365c7868f9f9d32bb25b", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "0cf69f6a00bb4b9a85e714032c308b22", "text": "{\"kind\": null, \"ticket\": \"CHG-1117\"}"}
+{"key": "287278c9822e2618a26211902782ac1e", "text": "{\"kind\": null, \"ticket\": \"CHG-1124\"}"}
+{"key": "26fba492012251baf083226d9070ff85", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "f586c35e7511c72781b029856ae21ae8", "text": "{\"kind\": null, \"ticket\": \"CHG-1131\"}"}
+{"key": "4eb3482a47e05fca12ef14890c749c42", "text": "{\"kind\": null, \"ticket\": \"CHG-1135\"}"}
+{"key": "a0ff53027e096c536fa28e2485c31f2a", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "d6d6f2ec5551970f4acced19459b0b27", "text": "{\"kind\": null, \"ticket\": \"CHG-1138\"}"}
+{"key": "979c0d5c66510e19fd62e2fbb9b6be89", "text": "{\"kind\": null, \"ticket\": \"CHG-1140\"}"}
+{"key": "11b62b31c23e579db1d7474a856b6e5b", "text": "{\"kind\": null, \"ticket\": \"CHG-1143\"}"}
+{"key": "02fd9f2612ae54f42ef55e30fe32a4eb", "text": "{\"kind\": null, \"ticket\": \"CHG-1144\"}"}
+{"key": "a892cf8baa174a79501c4cd7be95f0b7", "text": "{\"kind\": null, \"ticket\": \"CHG-1145\"}"}
+{"key": "7b6ae89ec3938b834b414f219cb51154", "text": "{\"kind\": null, \"ticket\": \"CHG-1146\"}"}
+{"key": "015f48d8681e6dbe8968c95d400a2645", "text": "{\"kind\": null, \"ticket\": \"CHG-1145\"}"}
+{"key": "c6ed208c8d56c3686c3a23721611354d", "text": "{\"kind\": null, \"ticket\": \"CHG-1153\"}"}
+{"key": "29089e6934dad3265fbbe62f85005c6d", "text": "{\"kind\": null, \"ticket\": \"CHG-1146\"}"}
+{"key": "9ae6083c14af2283343887af1ecd20e3", "text": "{\"kind\": null, \"ticket\": \"CHG-1156\"}"}
+{"key": "60e883083246e70513c02c588e449ecb", "text": "{\"kind\": null, \"ticket\": \"CHG-1146\"}"}
+{"key": "00ef91ff41b7510ea7be62359e75b84d", "text": "search-svc changed ingress.ports from 443, 8080 to 443, 8080, 8080, adding a duplicate 8080 entry."}
+{"key": "183a28ed23ae7aca6ccbec84aa71af10", "text": "{\"kind\": null, \"ticket\": \"CHG-1165\"}"}
+{"key": "5f3f520ffe380a7030ed336cac268bfd", "text": "{\"kind\": null, \"ticket\": \"CHG-1165\"}"}
+{"key": "70261a2c36ec89e44a3f4eabc28489dc", "text": "{\"kind\": null, \"ticket\": \"CHG-1173\"}"}
+{"key": "273eccd28fe7d0ab6cf9123ae6435372", "text": "{\"kind\": null, \"ticket\": \"CHG-1176\"}"}
+{"key": "621576825ffa47edd7643fab3f38cacf", "text": "inventory-api changed role_bindings.readers from <person-29f013>, <person-dc0668>, <person-02c975> to <person-29f013>, <person-dc0668>, <person-02c975>, <person-217b10>, adding <person-217b10>."}
+{"key": "d888a675186292430ff86af6d5f7349e", "text": "{\"kind\": null, \"ticket\": \"CHG-1183\"}"}
+{"key": "b51a6e42e7e573c2a9be787554e9846d", "text": "{\"kind\": null, \"ticket\": \"CHG-1188\"}"}
+{"key": "51731ff4db61e1a2d82602c999ac97d7", "text": "{\"kind\": null, \"ticket\": \"CHG-1191\"}"}
+{"key": "2a89a7c5806d66419fe6de6d63d9a485", "text": "{\"kind\": null, \"ticket\": \"CHG-1195\"}"}
+{"key": "3a2ecc390bb06c3ea6922c026e8e4375", "text": "{\"kind\": null, \"ticket\": \"CHG-1197\"}"}
+{"key": "a0d5ff1fe88dcdb847d30111ea491f5f", "text": "{\"kind\": null, \"ticket\": \"CHG-1192\"}"}
+{"key": "12459e4fcd178500552df9a420110c89", "text": "{\"kind\": null, \"ticket\": \"CHG-1197\"}"}
+{"key": "5e23b8fba9a89eb3a4da693bbf601e85", "text": "edge-proxy changed ingress.allowed_cidrs from 10.8.0.0/16 to 10.8.0.0/16, 198.51.100.32/28, adding 198.51.100.32/28."}
+{"key": "48b98fc032098f8e3a47fcae2c04a074", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "425021a5bd35b55d818cf9d824c5191d", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "26cb27269f8fa707790b4252fe211104", "text": "{\"kind\": null, \"ticket\": \"CHG-1201\"}"}
+{"key": "4d952229c8accc68158a923d6aa3c1ee", "text": "{\"kind\": null, \"ticket\": \"none\"}"}
+{"key": "4054cb6e467efb943a1ad9f6b949e01f", "text": "billing-worker changed role_bindings.operators from <person-4ac274>, <person-0dd741>, <person-e7473a> to <person-4ac274>, <person-0dd741>, removing <person-e7473a>."}

@@ -1,0 +1,672 @@
+{
+ "run": {
+  "mode": "real",
+  "events": 300,
+  "tickets": 612,
+  "models": {
+   "reader": "qwen2.5:3b",
+   "writer": "llama3.2:3b",
+   "large": "large-claude"
+  },
+  "when": "2026-12-05 04:15 UTC",
+  "trust_bar": 30,
+  "stand_in": [
+   "large"
+  ],
+  "simulated": []
+ },
+ "classic": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.18,
+    "sure_rate": 0.2963,
+    "right_when_sure": 1.0,
+    "sure_rows": 8,
+    "expected_changes": 562
+   },
+   "feature_flag": {
+    "share": 0.28,
+    "sure_rate": 0.3333,
+    "right_when_sure": 1.0,
+    "sure_rows": 14,
+    "expected_changes": 321
+   },
+   "version_bump": {
+    "share": 0.1067,
+    "sure_rate": 0.5,
+    "right_when_sure": 1.0,
+    "sure_rows": 8,
+    "expected_changes": 562
+   },
+   "timeout_tuning": {
+    "share": 0.08,
+    "sure_rate": 0.3333,
+    "right_when_sure": 1.0,
+    "sure_rows": 4,
+    "expected_changes": null
+   },
+   "access_change": {
+    "share": 0.1067,
+    "sure_rate": 0.5,
+    "right_when_sure": 1.0,
+    "sure_rows": 8,
+    "expected_changes": 562
+   },
+   "network_rule": {
+    "share": 0.0933,
+    "sure_rate": 0.2857,
+    "right_when_sure": 1.0,
+    "sure_rows": 4,
+    "expected_changes": null
+   },
+   "secret_rotation": {
+    "share": 0.0333,
+    "sure_rate": 0.8,
+    "right_when_sure": 1.0,
+    "sure_rows": 4,
+    "expected_changes": null
+   },
+   "alert_threshold": {
+    "share": 0.0467,
+    "sure_rate": 0.2857,
+    "right_when_sure": 1.0,
+    "sure_rows": 2,
+    "expected_changes": null
+   },
+   "dns_record": {
+    "share": 0.0267,
+    "sure_rate": 0.5,
+    "right_when_sure": 1.0,
+    "sure_rows": 2,
+    "expected_changes": null
+   },
+   "cert_renewal": {
+    "share": 0.0467,
+    "sure_rate": 0.8571,
+    "right_when_sure": 1.0,
+    "sure_rows": 6,
+    "expected_changes": 750
+   }
+  },
+  "n": 300,
+  "kind_acc": 0.95,
+  "ticket_acc": 0.7,
+  "both_right": 0.6933,
+  "ticket_acc_by_difficulty": {
+   "easy": 0.9057,
+   "medium": 0.6458,
+   "hard": 0.6324,
+   "no_ticket": 0.3
+  },
+  "kind_acc_by_kind": {
+   "scaling": 0.9636,
+   "feature_flag": 0.9701,
+   "version_bump": 0.9792,
+   "timeout_tuning": 0.913,
+   "access_change": 0.9655,
+   "network_rule": 0.9615,
+   "secret_rotation": 0.8667,
+   "alert_threshold": 0.9444,
+   "dns_record": 0.7778,
+   "cert_renewal": 0.9
+  },
+  "rare_kind_acc": 0.8421,
+  "cold_first_100": {
+   "kind_acc": 0.85,
+   "ticket_acc": 0.5,
+   "escalation": 0.0
+  },
+  "warm_second_half": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.8133,
+   "escalation": 0.0
+  },
+  "summary_passes_checks": 1.0,
+  "summary_written_by": {
+   "small": 0,
+   "large": 0,
+   "template": 300
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 0.0,
+  "acted_alone_and_right": 0.26,
+  "right_when_sure": 1.0,
+  "latency_s": {
+   "p50": 0.0,
+   "p95": 0.0,
+   "total": 0.0,
+   "ticket_reading_total": 0
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 0,
+    "small_out": 0,
+    "large_in": 0,
+    "large_out": 0
+   },
+   "calls": {
+    "small": 0,
+    "large": 0
+   },
+   "usd_large_api": 0.0,
+   "usd_local_power": 0.0,
+   "usd_total": 0.0,
+   "small_seconds": 0.0,
+   "large_seconds": 0.0
+  },
+  "usd_per_1000_changes": 0.0,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": null,
+   "timeout_tuning": null,
+   "access_change": null,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.4,
+    "kind_acc": 0.72,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.6,
+    "kind_acc": 0.98,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.76,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.84,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.76,
+    "kind_acc": 1.0,
+    "escalation": 0.0,
+    "usd_per_100": 0.0
+   }
+  ]
+ },
+ "chain": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.18,
+    "sure_rate": 0.8519,
+    "right_when_sure": 0.9565,
+    "sure_rows": 23,
+    "expected_changes": 419
+   },
+   "feature_flag": {
+    "share": 0.28,
+    "sure_rate": 0.4762,
+    "right_when_sure": 0.95,
+    "sure_rows": 20,
+    "expected_changes": 549
+   },
+   "version_bump": {
+    "share": 0.1067,
+    "sure_rate": 0.8125,
+    "right_when_sure": 1.0,
+    "sure_rows": 13,
+    "expected_changes": 346
+   },
+   "timeout_tuning": {
+    "share": 0.08,
+    "sure_rate": 0.8333,
+    "right_when_sure": 0.9,
+    "sure_rows": 10,
+    "expected_changes": 3388
+   },
+   "access_change": {
+    "share": 0.1067,
+    "sure_rate": 0.5625,
+    "right_when_sure": 1.0,
+    "sure_rows": 9,
+    "expected_changes": 500
+   },
+   "network_rule": {
+    "share": 0.0933,
+    "sure_rate": 0.4286,
+    "right_when_sure": 0.6667,
+    "sure_rows": 6,
+    "expected_changes": 14361135
+   },
+   "secret_rotation": {
+    "share": 0.0333,
+    "sure_rate": 1.0,
+    "right_when_sure": 0.8,
+    "sure_rows": 5,
+    "expected_changes": 121019
+   },
+   "alert_threshold": {
+    "share": 0.0467,
+    "sure_rate": 0.8571,
+    "right_when_sure": 1.0,
+    "sure_rows": 6,
+    "expected_changes": 750
+   },
+   "dns_record": {
+    "share": 0.0267,
+    "sure_rate": 0.5,
+    "right_when_sure": 1.0,
+    "sure_rows": 2,
+    "expected_changes": null
+   },
+   "cert_renewal": {
+    "share": 0.0467,
+    "sure_rate": 1.0,
+    "right_when_sure": 1.0,
+    "sure_rows": 7,
+    "expected_changes": 643
+   }
+  },
+  "n": 300,
+  "kind_acc": 1.0,
+  "ticket_acc": 0.9133,
+  "both_right": 0.9133,
+  "ticket_acc_by_difficulty": {
+   "easy": 0.9717,
+   "medium": 0.9167,
+   "hard": 0.8529,
+   "no_ticket": 0.8333
+  },
+  "kind_acc_by_kind": {
+   "scaling": 1.0,
+   "feature_flag": 1.0,
+   "version_bump": 1.0,
+   "timeout_tuning": 1.0,
+   "access_change": 1.0,
+   "network_rule": 1.0,
+   "secret_rotation": 1.0,
+   "alert_threshold": 1.0,
+   "dns_record": 1.0,
+   "cert_renewal": 1.0
+  },
+  "rare_kind_acc": 1.0,
+  "cold_first_100": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.86,
+   "escalation": 1.0
+  },
+  "warm_second_half": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.94,
+   "escalation": 0.3333
+  },
+  "summary_passes_checks": 1.0,
+  "summary_written_by": {
+   "small": 290,
+   "large": 9,
+   "template": 1
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 0.5833,
+  "acted_alone_and_right": 0.4267,
+  "right_when_sure": 0.9524,
+  "latency_s": {
+   "p50": 8.1,
+   "p95": 17.13,
+   "total": 2723.4,
+   "ticket_reading_total": 2372.0
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 215778,
+    "small_out": 19463,
+    "large_in": 78865,
+    "large_out": 28503
+   },
+   "calls": {
+    "small": 637,
+    "large": 177
+   },
+   "usd_large_api": 0.8855,
+   "usd_local_power": 0.00649,
+   "usd_total": 0.892,
+   "small_seconds": 4449.6,
+   "large_seconds": 645.9
+  },
+  "usd_per_1000_changes": 2.973,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": null,
+   "timeout_tuning": null,
+   "access_change": null,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.82,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.5476
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.9,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.507
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.94,
+    "kind_acc": 1.0,
+    "escalation": 0.5,
+    "usd_per_100": 0.237
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.92,
+    "kind_acc": 1.0,
+    "escalation": 0.38,
+    "usd_per_100": 0.1784
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.98,
+    "kind_acc": 1.0,
+    "escalation": 0.3,
+    "usd_per_100": 0.1514
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.92,
+    "kind_acc": 1.0,
+    "escalation": 0.32,
+    "usd_per_100": 0.1626
+   }
+  ]
+ },
+ "large": {
+  "trust_estimate": {
+   "scaling": {
+    "share": 0.18,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "feature_flag": {
+    "share": 0.28,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "version_bump": {
+    "share": 0.1067,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "timeout_tuning": {
+    "share": 0.08,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "access_change": {
+    "share": 0.1067,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "network_rule": {
+    "share": 0.0933,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "secret_rotation": {
+    "share": 0.0333,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "alert_threshold": {
+    "share": 0.0467,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "dns_record": {
+    "share": 0.0267,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   },
+   "cert_renewal": {
+    "share": 0.0467,
+    "sure_rate": 0.0,
+    "right_when_sure": null,
+    "sure_rows": 0,
+    "expected_changes": null
+   }
+  },
+  "n": 300,
+  "kind_acc": 1.0,
+  "ticket_acc": 0.8967,
+  "both_right": 0.8967,
+  "ticket_acc_by_difficulty": {
+   "easy": 0.9434,
+   "medium": 0.8854,
+   "hard": 0.8088,
+   "no_ticket": 0.9667
+  },
+  "kind_acc_by_kind": {
+   "scaling": 1.0,
+   "feature_flag": 1.0,
+   "version_bump": 1.0,
+   "timeout_tuning": 1.0,
+   "access_change": 1.0,
+   "network_rule": 1.0,
+   "secret_rotation": 1.0,
+   "alert_threshold": 1.0,
+   "dns_record": 1.0,
+   "cert_renewal": 1.0
+  },
+  "rare_kind_acc": 1.0,
+  "cold_first_100": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.88,
+   "escalation": 1.0
+  },
+  "warm_second_half": {
+   "kind_acc": 1.0,
+   "ticket_acc": 0.8933,
+   "escalation": 1.0
+  },
+  "summary_passes_checks": 0.9967,
+  "summary_written_by": {
+   "small": 0,
+   "large": 300,
+   "template": 0
+  },
+  "leaks_in_written_rows": 0,
+  "writes_blocked_by_leak_check": 0,
+  "escalation_rate": 1.0,
+  "acted_alone_and_right": 0.0,
+  "right_when_sure": null,
+  "latency_s": {
+   "p50": 4.17,
+   "p95": 4.38,
+   "total": 1258.6,
+   "ticket_reading_total": 0
+  },
+  "cost": {
+   "tokens": {
+    "small_in": 0,
+    "small_out": 0,
+    "large_in": 324716,
+    "large_out": 55325
+   },
+   "calls": {
+    "small": 0,
+    "large": 300
+   },
+   "usd_large_api": 2.4054,
+   "usd_local_power": 0.0,
+   "usd_total": 2.4054,
+   "small_seconds": 0.0,
+   "large_seconds": 1258.6
+  },
+  "usd_per_1000_changes": 8.018,
+  "trust_gate_reached_at": {
+   "scaling": null,
+   "feature_flag": null,
+   "version_bump": null,
+   "timeout_tuning": null,
+   "access_change": null,
+   "network_rule": null,
+   "secret_rotation": null,
+   "alert_threshold": null,
+   "dns_record": null,
+   "cert_renewal": null
+  },
+  "curve": [
+   {
+    "from": 1,
+    "to": 50,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.7584
+   },
+   {
+    "from": 51,
+    "to": 100,
+    "ticket_acc": 0.9,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.8258
+   },
+   {
+    "from": 101,
+    "to": 150,
+    "ticket_acc": 0.94,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.8196
+   },
+   {
+    "from": 151,
+    "to": 200,
+    "ticket_acc": 0.96,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.7932
+   },
+   {
+    "from": 201,
+    "to": 250,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.8124
+   },
+   {
+    "from": 251,
+    "to": 300,
+    "ticket_acc": 0.86,
+    "kind_acc": 1.0,
+    "escalation": 1.0,
+    "usd_per_100": 0.8014
+   }
+  ]
+ },
+ "chain_loses": [
+  {
+   "where": "Changes that have no ticket",
+   "chain": 83.3,
+   "large": 96.7,
+   "gap": 13.3,
+   "unit": "pts"
+  },
+  {
+   "where": "Ticket, first 100 changes (cold start)",
+   "chain": 86.0,
+   "large": 88.0,
+   "gap": 2.0,
+   "unit": "pts"
+  },
+  {
+   "where": "Slowest 5% of changes (seconds)",
+   "chain": 17.13,
+   "large": 4.38,
+   "gap": 12.75,
+   "unit": "s"
+  },
+  {
+   "where": "Typical change (seconds)",
+   "chain": 8.1,
+   "large": 4.17,
+   "gap": 3.93,
+   "unit": "s"
+  }
+ ],
+ "kinds": {
+  "scaling": "Scaling (replicas, CPU, memory)",
+  "feature_flag": "Feature flag or rollout",
+  "version_bump": "Image version bump",
+  "timeout_tuning": "Timeout or retry tuning",
+  "access_change": "Access granted or removed",
+  "network_rule": "Network allow-list or port",
+  "secret_rotation": "Secret or credential rotated",
+  "alert_threshold": "Alert threshold",
+  "dns_record": "DNS record",
+  "cert_renewal": "TLS certificate renewal"
+ }
+}
