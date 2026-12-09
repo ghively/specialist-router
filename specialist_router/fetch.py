@@ -1,7 +1,9 @@
 """Stage 2: project pages, cached on disk. Hosts that publish Markdown need no extraction."""
+import contextlib
 import hashlib
 import re
 import socket
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -12,6 +14,8 @@ from specialist_router.resolve import canonical
 
 AGENT = {"User-Agent": "specialist-router"}
 _resolve = socket.getaddrinfo
+_lock = threading.Lock()
+_users = 0
 
 
 def _ipv4_first(host, port, family=0, *args, **kwargs):
@@ -20,7 +24,22 @@ def _ipv4_first(host, port, family=0, *args, **kwargs):
     return sorted(found, key=lambda a: a[0] != socket.AF_INET)
 
 
-socket.getaddrinfo = _ipv4_first
+@contextlib.contextmanager
+def ipv4_first():
+    """Prefer IPv4 addresses for the duration of the block only; safe when several threads fetch at once."""
+    global _users
+    with _lock:
+        _users += 1
+        socket.getaddrinfo = _ipv4_first
+    try:
+        yield
+    finally:
+        with _lock:
+            _users -= 1
+            if not _users:
+                socket.getaddrinfo = _resolve
+
+
 LIMIT = 600_000
 # answers that mean there is no public page; Hugging Face says 401 for a repository that is not there
 GONE = (401, 404, 410, 451)
@@ -41,7 +60,7 @@ def page_urls(entry):
 
 
 def download(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=15) as r:
+    with ipv4_first(), urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=15) as r:
         return r.read(LIMIT).decode("utf-8", "replace")
 
 

@@ -15,6 +15,7 @@ import sys
 import threading
 import time
 import tomllib
+import warnings
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from graphlib import CycleError, TopologicalSorter
@@ -150,12 +151,27 @@ def mark(record):
     return f"{record['id']}@{record.get('version', '')}"
 
 
+def done_marks(log):
+    """Marks of the records already in results.jsonl. A line cut off by a crash is skipped with a warning, not fatal."""
+    done = set()
+    if not Path(log).exists():
+        return done
+    for n, line in enumerate(Path(log).read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            done.add(mark(json.loads(line)))
+        except (ValueError, KeyError, TypeError):
+            warnings.warn(f"{log} line {n} is not a finished record (cut off by a crash?); skipping it", stacklevel=2)
+    return done
+
+
 def run(pipeline, out, limit=0, batch=20, say=lambda text: None):
     """One pass over everything the source offers that is not already done. Returns how many records were finished."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     log = out / "results.jsonl"
-    done = {mark(json.loads(x)) for x in log.read_text().splitlines()} if log.exists() else set()
+    done = done_marks(log)
     todo = [r for r in pipeline["source"](pipeline["source_params"]) if mark(r) not in done][: limit or None]
     say(f"{pipeline['name']}: {len(done)} done, {len(todo)} to do")
     totals = {k: [0.0, 0] for k in pipeline["stages"]}
@@ -168,6 +184,8 @@ def run(pipeline, out, limit=0, batch=20, say=lambda text: None):
             raise Outage(f"lane {', '.join(down)} answered nothing: {dict(team.reasons)}")
         finished = [{k: v for k, v in r.items() if k not in pipeline["drop"]} for r in records if not r.get("retry")]
         with log.open("a") as f:
+            if f.tell() and not log.read_text().endswith("\n"):
+                f.write("\n")  # a crash cut the last line off: do not glue the next record onto it
             f.write("".join(json.dumps(r) + "\n" for r in finished))
         count += len(finished)
         elapsed = time.time() - start

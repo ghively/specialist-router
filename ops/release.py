@@ -3,7 +3,6 @@ in order, ignoring case, markup, spacing and punctuation. Anything that fails is
 sentence was picked from, so this catches faults in the chain, not later changes to the live page. Writes <results>/released.jsonl and a line in
 out/health.jsonl. Usage (router folder, MLWIKI set): python ops/release.py [--results out/run-extractive] [--min 0.95]"""
 import argparse
-import hashlib
 import json
 import re
 import sys

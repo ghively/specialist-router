@@ -203,7 +203,7 @@ def _ticket_text(rng: random.Random, kind: str, svc: str, difficulty: str, facts
         if easy:
             return (f"Set {svc} {leaf} to {v}", f"Please change {leaf} on {svc} to {v} before the {occasion}.", True)
         if hard:
-            return (f"Slow pages around lunchtime", f"Customers say pages hang at peak. Can the {ref} get more headroom?", False)
+            return ("Slow pages around lunchtime", f"Customers say pages hang at peak. Can the {ref} get more headroom?", False)
         return (f"More capacity for {ref}", f"We expect more traffic for the {occasion}. Scale up {ref} a bit.", False)
     if kind == "version_bump":
         if easy:

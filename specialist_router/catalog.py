@@ -7,7 +7,10 @@ from pathlib import Path
 
 
 def root():
-    return Path(os.environ["MLWIKI"])
+    where = os.environ.get("MLWIKI")
+    if not where:
+        raise SystemExit("MLWIKI is not set: point it at a checkout of the mlwiki encyclopedia (it is only read).")
+    return Path(where)
 
 
 def entries():

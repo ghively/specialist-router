@@ -3,7 +3,6 @@ versions into one sheet with the writer's name hidden behind a code, for labelli
 <server url> <variant name> <out.jsonl> [--max 60]"""
 import json
 import random
-import re
 import sys
 
 sys.path.insert(0, ".")

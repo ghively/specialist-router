@@ -17,7 +17,6 @@ from __future__ import annotations
 import math
 import re
 from collections import deque
-from datetime import datetime
 
 import numpy as np
 from sklearn.feature_extraction import FeatureHasher

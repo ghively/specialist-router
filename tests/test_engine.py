@@ -98,6 +98,17 @@ class Runs(unittest.TestCase):
             self.assertEqual([r["id"] for r in self.run_spec(s, out=d)], ["0", "2"])
             self.assertEqual(len(self.run_spec(spec([{"id": "a", "step": "double"}]), out=d)), 3)
 
+    def test_a_line_cut_off_by_a_crash_is_skipped_with_a_warning(self):
+        s = spec([{"id": "a", "step": "double"}])
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "results.jsonl").write_text('{"id": "0", "n": 0}\n{"id": "1", "n"')
+            with self.assertWarnsRegex(UserWarning, "line 2"):
+                engine.run(engine.build(s, {}), d)
+            lines = (Path(d) / "results.jsonl").read_text().splitlines()
+        # the cut line stays, and the records not yet done (1 and 2) were appended on lines of their own
+        self.assertEqual(len(lines), 4)
+        self.assertEqual(sorted(json.loads(x)["id"] for x in lines[2:]), ["1", "2"])
+
     def test_when_a_lane_is_wholly_down_nothing_is_marked_done(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(engine.Outage, "model"):

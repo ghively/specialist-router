@@ -15,6 +15,15 @@ class Keys(unittest.TestCase):
             os.environ["MLWIKI"] = d
             self.assertEqual(list(catalog.entries()), ["documentqalegacy/udop"])
 
+    def test_a_missing_mlwiki_variable_says_what_to_set(self):
+        saved = os.environ.pop("MLWIKI", None)
+        try:
+            with self.assertRaisesRegex(SystemExit, "MLWIKI is not set"):
+                catalog.entries()
+        finally:
+            if saved is not None:
+                os.environ["MLWIKI"] = saved
+
 
 if __name__ == "__main__":
     unittest.main()

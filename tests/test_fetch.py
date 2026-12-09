@@ -38,6 +38,17 @@ class Fetch(unittest.TestCase):
             self.assertIsNone(fetch.page(ENTRY, d, broken))
             self.assertEqual(list(Path(d).iterdir()), [])
 
+    def test_importing_does_not_patch_name_lookup_and_the_patch_ends_with_the_fetch(self):
+        import socket
+        original = socket.getaddrinfo
+        self.assertIs(original, fetch._resolve)
+        with fetch.ipv4_first():
+            self.assertIsNot(socket.getaddrinfo, original)
+            with fetch.ipv4_first():
+                pass
+            self.assertIsNot(socket.getaddrinfo, original)
+        self.assertIs(socket.getaddrinfo, original)
+
 
 if __name__ == "__main__":
     unittest.main()

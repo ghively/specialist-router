@@ -11,7 +11,6 @@ from __future__ import annotations
 from .catalog import parse_ts
 
 import subprocess
-from datetime import datetime
 from pathlib import Path
 
 import yaml
