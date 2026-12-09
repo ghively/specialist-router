@@ -1,0 +1,5 @@
+# sha256 of the two small-model files. They are not in the repo: scripts/pull_gguf_dockerhub.sh downloads them into models/.
+# Check from the changelog-chain folder, once you have them: sha256sum -c results/real-cpu/models.sha256
+# Model files (not in the repo; scripts/pull_gguf_dockerhub.sh downloads and checks them into models/):
+48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e  models/qwen2.5-3b-q4km.gguf
+91651317fc958f8e6b4f1414cd71e2529ad335b4a6af9c3add2f5f09c822fba0  models/llama3.2-3b-q4km.gguf

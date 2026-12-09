@@ -125,7 +125,7 @@ Pass marks are set before measuring, on hand-labelled cases. A seat that fails s
 |---|---|---|
 | Processor workers, one per model, in parallel | parsers, linkage, rules, extractors, rerankers, embedders, small decision models, claim checkers | Measured: separate processes really run side by side; a 6-core machine was overloaded by six checkers |
 | 12 GB GPU | NuExtract-2.0-2B, the writer, the larger judge candidates | Measured: models on one GPU take turns, so one generative model should be busy at a time |
-| Apple Silicon, 32 GB | writer, second-opinion judge, more processor workers | Measured: much slower than the GPU on long prompts; use for short ones |
+| Second machine with 32 GB of shared memory | writer, second-opinion judge, more processor workers | Measured: much slower than the GPU on long prompts; use for short ones |
 
 Batches go through one stage at a time, so a generative model is loaded once and drained.
 

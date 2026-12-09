@@ -26,10 +26,10 @@ Measured:
 
 ### 11.1 Speed notes, 2026-12-06 evening
 
-- The chain runs stage by stage over each batch of 30. The GLiNER stage (on an Apple Silicon machine) (second fact reader) did not overlap the GPU stages and took the most time, so it was removed from this run: about 1,470 entries per hour without it, 600 with it. Released claims do not depend on it. The agreed facts (licence, parameters, release date) did: with one reader nothing the extractor said was
+- The chain runs stage by stage over each batch of 30. The GLiNER stage (the second fact reader) did not overlap the GPU stages and took the most time, so it was removed from this run: about 1,470 entries per hour without it, 600 with it. Released claims do not depend on it. The agreed facts (licence, parameters, release date) did: with one reader nothing the extractor said was
   kept, and no separate pass was written. The extractor stage has since been removed from this chain, which now takes the licence from page
   metadata only. The speeds here were measured with that stage in.
-- GLiNER on the Apple GPU (MPS) was slower than on the CPU and gave different results: not used.
+- GLiNER on the GPU through the MPS backend was slower than on the CPU and gave different results: not used.
 - A second 9B on the same machine for the usefulness scores slowed GLiNER (same chip) and the whole chain: removed.
 - One huge page kept a single-request worker busy for minutes: input is capped, workers answer "busy" after 30 s, and callers time out and try another copy.
 - Fetching waited on a dead IPv6 route: IPv4 is tried first, 15 s timeout.
@@ -38,7 +38,7 @@ Measured:
 
 ### 12.1 Small judge (`ops/distill.py`)
 
-ModernBERT-base trained on 37,943 of the 9B's own usefulness scores (field, project name, sentence in), two epochs on Apple Silicon.
+ModernBERT-base trained on 37,943 of the 9B's own usefulness scores (field, project name, sentence in), two epochs on a GPU (MPS backend).
 Entries used for any labelled test were left out of training.
 
 | Labelled set | Ranking power, small | Ranking power, 9B |
@@ -47,7 +47,7 @@ Entries used for any labelled test were left out of training.
 | 114 picks the 9B scored high | 0.635 | 0.658 |
 
 Releasing as many sentences as the 9B would: 28 of 29 useful (9B: 26), and 49 of 54 (9B: 50). Speed: 152 sentences a second on
-an Apple GPU, 63 on the same machine's processor, against about one a second for the 9B. As good as the 9B within the noise of these samples.
+the GPU (MPS backend), 63 on the same machine's processor, against about one a second for the 9B. As good as the 9B within the noise of these samples.
 Optional, as the lane `useful` with cut 0.92 (`lanes.example.json` leaves it out because the weights are not shipped), which releases the same share as the 9B's 0.95 on 1,745 sentences it never saw. At
 that cut: 33 of 35 useful on the unfiltered picks (9B: 26 of 29) and 56 of 63 on the high-scored ones (9B: 50 of 54). Only 70% of
 what it releases would also have been released by the 9B, so **spot-check the next run's output before publishing it**. The chain with this judge has had no end-to-end test on fresh entries.

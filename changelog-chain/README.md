@@ -26,6 +26,8 @@ python -m pip install -e .
 smchain demo
 ```
 
+> **The demo is a simulation.** It uses simulated language models with assumed error rates, so its numbers (chain 88.1% and large 88.1% on tickets, $2.08 against $7.94 per 1,000 changes) are **not** the real-run headline (91.3% against 89.7%, $2.97 against $8.02, see [Results](#results)). To replay the real run instead: `scripts/rerun_real.sh replay` (no models or key, about two minutes; see [`docs/REAL-RUN.md`](docs/REAL-RUN.md)).
+
 `smchain demo` generates the config repo and tickets, runs the job three ways on the same 581 changes, prints the comparison, and builds a results page at `results/latest/demo.html`. Open that file in a browser. It writes only to `data/` and `results/latest/`, which git ignores. It walks through the chain step by step and lets you teach the classic model yourself.
 
 ## The three kinds of model
@@ -34,7 +36,7 @@ smchain demo
 |---|---|---|---|
 | **Classic** | Naive Bayes and a logistic ranker from scikit-learn. Not a language model. | Names the kind of change and picks the ticket. Learns from every row a person corrects, in milliseconds. | Any laptop |
 | **Small LLM** | Two 3B-parameter models behind any OpenAI-compatible server (Ollama, llama.cpp, vLLM). | One reads each ticket once into fields. The other writes the sentence. | Modest machines, one per model if you like |
-| **Large LLM** | Claude (`claude-opus-5-5`, low effort). | Only called when a step fails a check or the classic model is not sure. Gets a narrowed question, not the whole job. | The API |
+| **Large LLM** | A large Claude model; `config/chain.yaml` configures `claude-opus-5-5` at low effort. | Only called when a step fails a check or the classic model is not sure. Gets a narrowed question, not the whole job. | The API |
 
 Plain rules sit between every step: find the change, mask secrets and emails before any model sees them, check every model answer, and run a final leak check before anything is written.
 
@@ -70,14 +72,14 @@ Trust is meant to be earned per kind of change: a kind would only stop needing r
 
 ### Real run: small models on a CPU, a stand-in for the large model
 
-> **Read this first.** The two small models are real: Qwen2.5 3B and Llama 3.2 3B, 4-bit, served by llama.cpp on a 4-core CPU with no GPU, and timed. The classic models, checks and masking are real. The **large model is a large Claude model** that answered every large-model prompt without the answer key. There was no API key on the machine, so its answers went through a queue instead of API calls; they are committed in [`results/real-cpu/stand-in/`](results/real-cpu/stand-in/) and the run replays from them. **Accuracy is measured. Cost and large-model speed are worked out, not billed or timed** (see below).
+> **Read this first.** The two small models are real: Qwen2.5 3B and Llama 3.2 3B, 4-bit, served by llama.cpp on a 4-core CPU with no GPU, and timed. The classic models, checks and masking are real. The **large model is a large Claude model, exact ID not recorded,** that answered every large-model prompt without the answer key. The real-run numbers do not come from a named model; `claude-opus-5-5` is only what the config names and prices. There was no API key on the machine, so its answers went through a queue instead of API calls; they are committed in [`results/real-cpu/stand-in/`](results/real-cpu/stand-in/) and the run replays from them. **Accuracy is measured. Cost and large-model speed are worked out, not billed or timed** (see below).
 >
 > Limits of the stand-in: the exact model ID and harness were not recorded. The 300 baseline prompts were answered 30 to a batch in one shared context, and the chain's 177 in five batches, not as independent API calls, so an API run could score differently. The answer key was on the same disk, and keeping it out of reach was by instruction only.
 
 How cost and speed were worked out:
 
 - **Tokens:** each large-model prompt and answer is counted as characters / 4, plus 150 reasoning tokens per answer, because a large model thinks before it answers and that is billed.
-- **Cost:** those tokens priced at the published API rates of the large model in `config/chain.yaml`, $4 per million input tokens and $20 per million output tokens. Small models ran locally, so they have no API bill; the only cost counted for them is electricity (35 W, $0.15 per kWh), about 2 cents per 1,000 changes. The chain's whole cost is its 177 large-model calls.
+- **Cost:** those tokens priced at the rates configured for the large model in `config/chain.yaml`, $4 per million input tokens and $20 per million output tokens. These are the configured model's prices, not necessarily those of the model that actually answered, which was not recorded. Small models ran locally, so they have no API bill; the only cost counted for them is electricity (35 W, $0.15 per kWh), about 2 cents per 1,000 changes. The chain's whole cost is its 177 large-model calls.
 - **Large-model seconds:** an assumed API speed of 1.2 s per call plus 3,000 prompt tokens and 70 output tokens a second.
 - **Fairness:** the chain's own large-model calls are counted exactly the same way, so the cost and speed gap comes only from how many large-model calls each side makes, how long they are, and the small models' real CPU time.
 
@@ -107,7 +109,7 @@ Full report: [`results/real-cpu/report.md`](results/real-cpu/report.md). How it 
 What it says:
 
 - **The chain matched the stand-in on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
-- **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against that model at those prices, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
+- **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
 - **Naming the kind is easy for a classic model.** 95% with no language model at all.
 - **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
 
@@ -120,7 +122,7 @@ What it says:
 
 ### Simulated run
 
-`smchain demo` runs the same benchmark in about a minute with simulated language models (assumed error rates in `config/sim.yaml`), so anyone can see the method without models or a key. On 581 changes it shows the same shape: chain 88.1% and large 88.1% on tickets, $2.08 against $7.94 per 1,000 changes. Committed report: [`results/sim/report.md`](results/sim/report.md), page: [`docs/sim.html`](docs/sim.html) (`make sim` rewrites both).
+This section is a **simulation, not the real run above**. `smchain demo` runs the same benchmark in about a minute with simulated language models (assumed error rates in `config/sim.yaml`), so anyone can see the method without models or a key. Its numbers differ from the real-run headline. On 581 changes it shows the same shape: chain 88.1% and large 88.1% on tickets, $2.08 against $7.94 per 1,000 changes. Committed report: [`results/sim/report.md`](results/sim/report.md), page: [`docs/sim.html`](docs/sim.html) (`make sim` rewrites both).
 
 ## Where the small chain loses
 

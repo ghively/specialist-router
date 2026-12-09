@@ -1,13 +1,6 @@
-# sha256 of every input and output of the real run. Check with: sha256sum -c results/real-cpu/checksums.sha256
-# Model files (not in the repo; scripts/pull_gguf_dockerhub.sh downloads and checks them into models/):
-48f4925de3417c3e259c5b460024ec9907458c52c9a7aab81269a4befd473e5e  models/qwen2.5-3b-q4km.gguf
-91651317fc958f8e6b4f1414cd71e2529ad335b4a6af9c3add2f5f09c822fba0  models/llama3.2-3b-q4km.gguf
-# Synthetic data (not in the repo; regenerated identically by smchain generate --events 600 --seed 7):
-a068679b294a13fd8bdf7b6c3d369588475824611cf964a352ec5710bcf16d70  data/commits.jsonl
-cdddac89fa4883533294fe35556aca90c352556e3ec90d8a39ef74504f3aa637  data/tickets.jsonl
-d9323b2b1fa593603f80e9a9d6839e130e628f50d335359bdf956e63c48ed09e  data/truth.jsonl
-b543fa33e91c7f62840b0e35e4a4708bf82e5e8d88dacd157097d5982020471b  data/ticket_truth.jsonl
-# Run config and committed results:
+# sha256 of the run config and every committed result file. Check from the changelog-chain folder with:
+#   sha256sum -c results/real-cpu/checksums.sha256
+# The model files and the synthetic data are not in the repo; their sums are in models.sha256 and data.sha256.
 4436dfe276565cebb5f35de3beff0be37546f5f7b33ed5fc3967f654f0760bfb  config/local-cpu.yaml
 cf3c9cad682d6a642052e5fa30b2902c82f79de4f20eda7eaa2571579fb4b5bb  config/sim.yaml
 2f09e21dc45c3241ffd8d9a584081f778b42458e7dbbc7f151678b54783de4b2  results/real-cpu/cache/reader.jsonl

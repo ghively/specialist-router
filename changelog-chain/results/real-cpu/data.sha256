@@ -1,0 +1,6 @@
+# sha256 of the synthetic data. Not in the repo: regenerate it with  smchain generate --events 600 --seed 7
+# Check from the changelog-chain folder, after generating: sha256sum -c results/real-cpu/data.sha256
+a068679b294a13fd8bdf7b6c3d369588475824611cf964a352ec5710bcf16d70  data/commits.jsonl
+cdddac89fa4883533294fe35556aca90c352556e3ec90d8a39ef74504f3aa637  data/tickets.jsonl
+d9323b2b1fa593603f80e9a9d6839e130e628f50d335359bdf956e63c48ed09e  data/truth.jsonl
+b543fa33e91c7f62840b0e35e4a4708bf82e5e8d88dacd157097d5982020471b  data/ticket_truth.jsonl

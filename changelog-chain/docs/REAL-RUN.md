@@ -14,7 +14,7 @@ This is the record behind [`results/real-cpu/`](../results/real-cpu/). It says e
 | Small-model answers, tokens, seconds | **Measured.** Real calls to llama.cpp, timed per call. Server logs are committed. |
 | Large-model answers | **Real answers** from a large Claude model, committed word for word with their prompts. |
 | Large-model tokens | **Estimated**: characters / 4 for prompt and answer, plus 150 reasoning tokens per answer. |
-| Large-model cost | **Worked out**: those tokens at $4 per million input and $20 per million output, the published rates of the large model in `config/chain.yaml`. |
+| Large-model cost | **Worked out**: those tokens at $4 per million input and $20 per million output, the prices configured for the large model in `config/chain.yaml`. The model that answered was not recorded, so these are the configured model's prices, not necessarily those of the model that gave the answers. |
 | Large-model seconds | **Assumed** API speed: 1.2 s per call plus 3,000 prompt tokens and 70 output tokens a second. |
 | Small-model cost | Electricity only: 35 W at $0.15 per kWh, about 2 cents per 1,000 changes. No API bill, because they ran locally. |
 
@@ -58,7 +58,7 @@ The run used [`config/local-cpu.yaml`](../config/local-cpu.yaml). Its `chain` an
 
 Only the model wiring differs: llama.cpp instead of Ollama for the small models, with answer caches, and the large model read from committed answers instead of the API.
 
-The data is synthetic: `smchain generate --events 600 --seed 7`, of which the first 300 changes were used (`--limit 300`). Generation is deterministic down to the git commit hashes of the generated config repo (head `931d5f6`). [`results/real-cpu/checksums.sha256`](../results/real-cpu/checksums.sha256) lists the sha256 of the four data files, so you can check you have the same changes and tickets.
+The data is synthetic: `smchain generate --events 600 --seed 7`, of which the first 300 changes were used (`--limit 300`). Generation is deterministic down to the git commit hashes of the generated config repo (head `931d5f6`). [`results/real-cpu/checksums.sha256`](../results/real-cpu/checksums.sha256) and [`data.sha256`](../results/real-cpu/data.sha256) list the sha256 of the four data files, so you can check you have the same changes and tickets.
 
 ## How the large model's answers were produced
 
@@ -100,7 +100,8 @@ Be clear about one limit: the answer key was on the same disk, and the isolation
 | `results/real-cpu/cache/reader.jsonl`, `writer.jsonl` | The small models' answers as they came back from the servers, with tokens and seconds. |
 | `results/real-cpu/stand-in/answers-*.jsonl` | The large model's 477 answers, word for word. |
 | `results/real-cpu/server-logs/*.log.gz` | The llama.cpp server logs: model loading and settings, and per-request timings (`llama_perf_context_print`) for every request while the servers were up, including the 20-change smoke test. |
-| `results/real-cpu/checksums.sha256` | sha256 of the model files, data, config and every result file. |
+| `results/real-cpu/checksums.sha256` | sha256 of the run config and every committed result file. Passes on a fresh clone. |
+| `results/real-cpu/models.sha256`, `data.sha256` | sha256 of the two model files and of the four synthetic data files. These files are not in the repo, so the sums can only be checked once you have downloaded the models or generated the data. |
 | `results/real-cpu/live-rerun/` | The live rerun from empty caches: its metrics, report, and every number that differed (timing only). |
 
 ## Rerun it yourself
@@ -109,8 +110,10 @@ From a fresh clone:
 
 ```bash
 python -m pip install -e .
-sha256sum -c results/real-cpu/checksums.sha256 --ignore-missing   # data and models are checked once you have them
+sha256sum -c results/real-cpu/checksums.sha256   # the committed files: passes on a fresh clone
 ```
+
+The model files and the data are not in the repo, so their sums are in separate files that need them first. Check the models after `scripts/pull_gguf_dockerhub.sh models` (run from this folder, so the paths match): `sha256sum -c results/real-cpu/models.sha256`. Check the data after `smchain generate --events 600 --seed 7`: `sha256sum -c results/real-cpu/data.sha256`.
 
 **1. Replay (no models, about two minutes).** Recomputes every number from the committed answers, so you can see the results follow from them:
 
@@ -131,7 +134,7 @@ scripts/rerun_real.sh live
 
 The large model's answers are still replayed from the committed files, so this checks the small models and the chain. If a small model answers differently on your machine, the chain may ask the large model something the committed answers do not cover; those prompts are listed in `results/rerun-live/pending.jsonl`. Answer them, or switch the large model to `backend: anthropic` with an API key.
 
-**3. With the API for the large model.** In `config/local-cpu.yaml` set the large model to `{backend: anthropic, model: claude-opus-5-5, effort: low, tier: large}` and run `smchain bench --config config/local-cpu.yaml --limit 300 --no-sweep --out results/real-api`. This measures the large model's cost and speed instead of working them out.
+**3. With the API for the large model.** In `config/local-cpu.yaml` set the large model to `{backend: anthropic, model: <a large model you have access to>, effort: low, tier: large}` and add that model's rates under `prices` in the same file and run `smchain bench --config config/local-cpu.yaml --limit 300 --no-sweep --out results/real-api`. This measures the large model's cost and speed instead of working them out.
 
 ## Checked here
 
