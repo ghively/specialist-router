@@ -4,7 +4,7 @@ This is the record behind [`results/real-cpu/`](../results/real-cpu/). It says e
 
 ## In one paragraph
 
-300 synthetic config changes (612 tickets) were processed three ways: classic models only, the small-model chain, and one large model doing the whole job. The two small models ran for real on a 4-core CPU with no GPU. The large model was a stand-in: a large Claude model (exact ID not recorded), which answered every large-model prompt without API calls and was instructed not to look at the answer key. The chain picked the right ticket 91.3% of the time, the large model 89.7%, classic alone 70.0%. Cost per 1,000 changes: chain $2.97, large model $8.02. Full numbers: [`results/real-cpu/report.md`](../results/real-cpu/report.md).
+300 synthetic config changes (612 tickets) were processed three ways: classic models only, the small-model chain, and one large model doing the whole job. The two small models ran for real on a 4-core CPU with no GPU. The large model was Claude Opus (exact version not recorded), standing in for an API call: it answered every large-model prompt without API calls and was instructed not to look at the answer key. The chain picked the right ticket 91.3% of the time, the large model 89.7%, classic alone 70.0%. Cost per 1,000 changes: chain $2.97, large model $8.02. Full numbers: [`results/real-cpu/report.md`](../results/real-cpu/report.md).
 
 ## What is measured and what is worked out
 
@@ -12,9 +12,9 @@ This is the record behind [`results/real-cpu/`](../results/real-cpu/). It says e
 |---|---|
 | Accuracy (ticket, kind, every breakdown) | **Measured.** Each answer is compared with the generator's answer key after the run. |
 | Small-model answers, tokens, seconds | **Measured.** Real calls to llama.cpp, timed per call. Server logs are committed. |
-| Large-model answers | **Real answers** from a large Claude model, committed word for word with their prompts. |
+| Large-model answers | **Real answers** from Claude Opus, committed word for word with their prompts. |
 | Large-model tokens | **Estimated**: characters / 4 for prompt and answer, plus 150 reasoning tokens per answer. |
-| Large-model cost | **Worked out**: those tokens at $4 per million input and $20 per million output, the prices configured for the large model in `config/chain.yaml`. The model that answered was not recorded, so these are the configured model's prices, not necessarily those of the model that gave the answers. |
+| Large-model cost | **Worked out**: those tokens at $4 per million input and $20 per million output, the prices configured for the large model in `config/chain.yaml`. These are the Claude Opus prices in the config; the exact Opus version that answered was not recorded. |
 | Large-model seconds | **Assumed** API speed: 1.2 s per call plus 3,000 prompt tokens and 70 output tokens a second. |
 | Small-model cost | Electricity only: 35 W at $0.15 per kWh, about 2 cents per 1,000 changes. No API bill, because they ran locally. |
 
@@ -64,12 +64,12 @@ The data is synthetic: `smchain generate --events 600 --seed 7`, of which the fi
 
 The machine had no API key. The large model in the config is `backend: queue`: every prompt it would have sent to the API is written to a pending file, and answers are read back from `results/real-cpu/stand-in/answers-*.jsonl`, matched by a hash of the model name, system prompt, user prompt and schema.
 
-The prompts were answered by a large Claude model, in parallel batches:
+The prompts were answered by Claude Opus, in parallel batches:
 
 - **The single-model baseline:** 300 whole-job prompts in 10 batches of 30 (`answers-w00` to `answers-w09`).
 - **The chain's escalations:** 177 prompts in 5 batches (`answers-c000` to `answers-c200`): 166 "decide" prompts picking a kind and ticket from narrowed options, 10 sentences and 1 ticket reading.
 
-Prompts in a batch shared one context, so they were not independent calls as they would be through the API. The exact model ID and the harness that ran the batches were not recorded.
+Prompts in a batch shared one context, so they were not independent calls as they would be through the API. The exact Opus version and the harness that ran the batches were not recorded.
 
 Each batch was given these instructions, in full:
 
