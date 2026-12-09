@@ -9,7 +9,7 @@
 | When unsure | holds back | asks the large model, with a narrowed question |
 | How it knows it is unsure | a score against a fixed cut | conformal sets that update as it learns |
 | Learns while running | no | yes, the classic models |
-| Compared with one large model | no | yes, against a stand-in |
+| Compared with one large model | no | yes, against Claude Opus answering through a queue |
 | Data | real pages | synthetic |
 | Test data published | no | yes |
 

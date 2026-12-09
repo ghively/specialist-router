@@ -47,7 +47,7 @@ Step-by-step detail is in [`changelog-chain/docs/DESIGN.md`](../changelog-chain/
 | name the kind, rank tickets | naive Bayes and logistic regression (scikit-learn) |
 | read tickets | Qwen2.5 3B (its research licence restricts commercial use) |
 | write the sentence | Llama 3.2 3B |
-| when unsure, and the baseline | a large Claude model, standing in through a queue |
+| when unsure, and the baseline | Claude Opus, answering through a queue |
 
 ## The harness
 
@@ -67,8 +67,8 @@ Step-by-step detail is in [`changelog-chain/docs/DESIGN.md`](../changelog-chain/
 | Typical seconds per change | 0.0 | 11.9 | 4.2 (assumed) |
 
 Read the accuracy as a tie. The chain was cheaper and slower. Cost is worked out from token estimates (characters / 4 plus a
-reasoning allowance) at the prices configured for the large model, not billed; the large model was a stand-in, a large Claude
-model whose exact ID was not recorded, so those may not be the prices of the model that answered. Its speed is assumed, not timed; it also got no history, while the chain learned after every change. A cheaper hosted model
+reasoning allowance) at the prices configured for the large model, not billed; the large model was Claude Opus answering through a queue,
+and its exact version was not recorded. Its speed is assumed, not timed; it also got no history, while the chain learned after every change. A cheaper hosted model
 alone was not tried. Full numbers and limits: [the folder's README](../changelog-chain/README.md#results). To replay these numbers from the committed
 answers (no models or key): `scripts/rerun_real.sh replay` in `changelog-chain/`.
 

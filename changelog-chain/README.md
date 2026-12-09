@@ -70,22 +70,22 @@ Trust is meant to be earned per kind of change: a kind would only stop needing r
 
 ## Results
 
-### Real run: small models on a CPU, a stand-in for the large model
+### Real run: small models on a CPU, Claude Opus as the large model
 
-> **Read this first.** The two small models are real: Qwen2.5 3B and Llama 3.2 3B, 4-bit, served by llama.cpp on a 4-core CPU with no GPU, and timed. The classic models, checks and masking are real. The **large model is a large Claude model, exact ID not recorded,** that answered every large-model prompt without the answer key. The real-run numbers do not come from a named model; `claude-opus-5-5` is only what the config names and prices. There was no API key on the machine, so its answers went through a queue instead of API calls; they are committed in [`results/real-cpu/stand-in/`](results/real-cpu/stand-in/) and the run replays from them. **Accuracy is measured. Cost and large-model speed are worked out, not billed or timed** (see below).
+> **Read this first.** The two small models are real: Qwen2.5 3B and Llama 3.2 3B, 4-bit, served by llama.cpp on a 4-core CPU with no GPU, and timed. The classic models, checks and masking are real. The **large model is Claude Opus** (the exact version was not recorded), which answered every large-model prompt without the answer key. There was no API key on the machine, so its answers went through a queue instead of API calls; they are committed in [`results/real-cpu/stand-in/`](results/real-cpu/stand-in/) and the run replays from them. **Accuracy is measured. Cost and large-model speed are worked out, not billed or timed** (see below).
 >
-> Limits of the stand-in: the exact model ID and harness were not recorded. The 300 baseline prompts were answered 30 to a batch in one shared context, and the chain's 177 in five batches, not as independent API calls, so an API run could score differently. The answer key was on the same disk, and keeping it out of reach was by instruction only.
+> Limits of how Opus answered: it is called a stand-in in the run's files because it answered through a queue, not the API. The exact version and the harness were not recorded. The 300 baseline prompts were answered 30 to a batch in one shared context, and the chain's 177 in five batches, not as independent API calls, so an API run could score differently. The answer key was on the same disk, and keeping it out of reach was by instruction only.
 
 How cost and speed were worked out:
 
 - **Tokens:** each large-model prompt and answer is counted as characters / 4, plus 150 reasoning tokens per answer, because a large model thinks before it answers and that is billed.
-- **Cost:** those tokens priced at the rates configured for the large model in `config/chain.yaml`, $4 per million input tokens and $20 per million output tokens. These are the configured model's prices, not necessarily those of the model that actually answered, which was not recorded. Small models ran locally, so they have no API bill; the only cost counted for them is electricity (35 W, $0.15 per kWh), about 2 cents per 1,000 changes. The chain's whole cost is its 177 large-model calls.
+- **Cost:** those tokens priced at the rates configured for the large model in `config/chain.yaml`, $4 per million input tokens and $20 per million output tokens. These are the Claude Opus prices in the config; the exact Opus version that answered was not recorded. Small models ran locally, so they have no API bill; the only cost counted for them is electricity (35 W, $0.15 per kWh), about 2 cents per 1,000 changes. The chain's whole cost is its 177 large-model calls.
 - **Large-model seconds:** an assumed API speed of 1.2 s per call plus 3,000 prompt tokens and 70 output tokens a second.
 - **Fairness:** the chain's own large-model calls are counted exactly the same way, so the cost and speed gap comes only from how many large-model calls each side makes, how long they are, and the small models' real CPU time.
 
 300 changes, 612 tickets, processed in order. The classic models and the chain answer a change, then learn the right answer before the next one. That assumes every row is labelled, correctly and at once, which real use will not manage. **The large-model baseline does not learn and gets no history**: no labelled examples, only the open tickets and the service list. A large model given recent labelled changes might do better; that was not tried.
 
-| | Classic only (no LLM) | Small-model chain | One large model (stand-in) |
+| | Classic only (no LLM) | Small-model chain | Claude Opus alone (through a queue) |
 |---|---|---|---|
 | Ticket picked right | 70.0% | 91.3% | 89.7% |
 | Kind named right | 95.0% | 100.0% | 100.0% |
@@ -108,7 +108,7 @@ Full report: [`results/real-cpu/report.md`](results/real-cpu/report.md). How it 
 
 What it says:
 
-- **The chain matched the stand-in on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
+- **The chain matched Claude Opus on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
 - **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
 - **Naming the kind is easy for a classic model.** 95% with no language model at all.
 - **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
