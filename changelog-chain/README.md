@@ -106,10 +106,25 @@ How cost and speed were worked out:
 
 Full report: [`results/real-cpu/report.md`](results/real-cpu/report.md). How it was run, what each file proves, and how to rerun it: [`docs/REAL-RUN.md`](docs/REAL-RUN.md). A second live run from empty caches gave byte-identical answers from both small models and the same accuracy on every measure. The results page, [`docs/index.html`](docs/index.html), shows this run.
 
+### Measured rerun (December 2026)
+
+The table above prices estimated tokens. A later rerun measured them. Same 300 changes and the same code; the small models' answers came from a separate live CPU run; every large-model prompt (185 for the chain, 300 for Opus alone) was sent on its own to `claude-opus-5-5` at low effort through headless Claude Code on a subscription, and the usage each call reported was recorded. It did not go through the API or this repo's SDK client, so nothing was billed, and the per-call files of that rerun are not in this repository. Thinking tokens are counted in output; about 570 tokens per call that Claude Code adds itself were subtracted from input.
+
+| | Small-model chain | Claude Opus alone |
+|---|---|---|
+| Ticket picked right | 90.3% | 90.3% |
+| Kind named right | 100.0% | 100.0% |
+| Changes that called the large model | 59.3% | 100% |
+| Large-model input tokens, measured (estimated by characters / 4) | 122,004 (82,986) | 497,154 (324,716) |
+| Large-model output tokens, measured (estimated) | 8,283 (29,808) | 26,291 (56,946) |
+| Cost per 1,000 changes at $4 / $20, measured tokens | $2.18 | $8.38 |
+
+Characters / 4 undercounts these prompts by about a third, and the 150-token reasoning allowance overcounts the output. The two errors pull in opposite directions: the estimate was close for Opus alone and too high for the chain. On measured tokens the chain cost 74% less.
+
 What it says:
 
 - **The chain matched Claude Opus on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
-- **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
+- **It got there at an estimated 63% less cost** (74% less on the measured tokens of the rerun above), and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
 - **Naming the kind is easy for a classic model.** 95% with no language model at all.
 - **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
 
