@@ -7,7 +7,16 @@ own page instead of writing them, and holds back what it is not sure of.
 began with a dozen small models and why one 9B does most of the work today. A separate chaining demo on made-up data is in
 [`changelog-chain/`](changelog-chain/README.md).
 
-## What it does
+## Two projects in one repo
+
+| | What it does | Where |
+|---|---|---|
+| **Model routing chain** | Sends each piece of work to the cheapest model that gets it right: a classic model first, small local models next, and a large model only when the cheap path is unsure or a check fails. Benchmarked against the large model doing the whole job. | [`changelog-chain/`](changelog-chain/README.md) |
+| **Catalog chain** | Fills in the mlwiki catalog with small local models that pick sentences from each project's own page; code copies them word for word. | This page |
+
+Both are pipelines defined in a config file: the steps are fixed, plain checks sit between them, and the expensive model is an escalation path, not the default.
+
+## What the catalog chain does
 
 For each catalog entry:
 
