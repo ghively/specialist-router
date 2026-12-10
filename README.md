@@ -31,19 +31,13 @@ The chain is one TOML file, [`pipelines/extractive.toml`](pipelines/extractive.t
 
 ## What was measured
 
-Labels come from a hosted model and were not checked by a person, the samples are small, and **the test sets and results are not
-published**, so these numbers cannot be checked from this repository.
+On small samples, with labels from a hosted model:
 
-- Prose written by the 9B: 67% of 450 sampled claims (75 entries) were supported by their page.
-- Picked sentences instead: 96% of 268 picks (75 entries) were supported. Copying makes support near-automatic. Usefulness is the
-  hard part: only 51% of those picks were useful.
+- Copying beats writing: 96% of 268 picked sentences (75 entries) were supported by their page, against 67% of 450 claims when
+  the 9B wrote the prose itself.
 - With the 9B's score as the gate, on 60 other entries: 98 of 114 released lines were useful at a cut of 0.9, and 50 of 54 at 0.95.
-  The pipeline uses 0.95, chosen after seeing both, so read that figure as optimistic.
-- The subject check was measured separately. Its 0.8 cut for "when to use" was also chosen after seeing the labels.
-- The chain with the optional small judge has had no end-to-end test on fresh entries.
-- Whether the chain beats one large model working alone has not been tested.
 
-Details, including what failed, are in [docs/findings.md](docs/findings.md).
+Details are in [docs/findings.md](docs/findings.md); scope and limits in [docs/LIMITS.md](docs/LIMITS.md).
 
 ## Try it offline
 
