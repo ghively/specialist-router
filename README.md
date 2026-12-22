@@ -11,7 +11,7 @@ began with a dozen small models and why one 9B does most of the work today. A se
 
 | | What it does | Where |
 |---|---|---|
-| **Model routing chain** | Sends each piece of work to the cheapest model that gets it right: a classic model first, small local models next, and a large model only when the cheap path is unsure or a check fails. Benchmarked against the large model doing the whole job. | [`changelog-chain/`](changelog-chain/README.md) |
+| **Model routing chain** | Sends each piece of work to the cheapest model that gets it right: a classic model first, small local models next, and a large model only when the cheap path is unsure or a check fails. On 300 synthetic changes it tied with Claude Opus doing the whole job (91.3% against 89.7%) at an estimated 63% less cost. The chain was given the right answer after every change; Opus got no history. | [`changelog-chain/`](changelog-chain/README.md) |
 | **Catalog chain** | Fills in the mlwiki catalog with small local models that pick sentences from each project's own page; code copies them word for word. | This page |
 
 Both are pipelines defined in a config file: the steps are fixed, plain checks sit between them, and the expensive model is an escalation path, not the default.

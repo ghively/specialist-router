@@ -15,6 +15,19 @@ evt-00412  orders-api  deploy.yaml  "orders-api now runs 6 replicas instead of 4
 
 Everything here is synthetic: ten invented services, invented tickets and people, `example.com` addresses and documentation-only IP ranges. The design is inspired by a general pattern (a model that learns from the corrections people already make), not by any company's system.
 
+## The result in short
+
+On 300 synthetic changes the chain picked the right ticket for **91.3%**, and Claude Opus doing the whole job for **89.7%**. That gap is about five changes, so read it as a tie. The chain cost an **estimated 63% less**: $2.97 against $8.02 per 1,000 changes. These numbers follow from the files in [`results/real-cpu/`](results/real-cpu/), and `scripts/rerun_real.sh replay` works them out again.
+
+The two sides did not get the same help, and the chain does not win everywhere:
+
+- **The chain was given the right answer after every change** and learned from it. **Opus got no history and no examples.**
+- The chain was slower: 11.9 seconds for a typical change on a 4-core CPU, against an assumed 4.2 for one API call.
+- The chain was weaker on changes that have no ticket: 83.3% against 96.7%.
+- The cost is estimated from text length at the configured prices, not billed, and no cheaper large model was tried.
+
+Everything behind this is under [Results](#results).
+
 ## Try it in two minutes
 
 You need Python 3.10 or newer. No GPU, no API key.
@@ -40,7 +53,7 @@ smchain demo
 
 Plain rules sit between every step: find the change, mask secrets and emails before any model sees them, check every model answer, and run a final leak check before anything is written.
 
-The masking rules only catch what they describe: secret-sounding key names, a few known token shapes, long random-looking strings and email addresses. A short password in free text, or a secret shaped like an ordinary word, gets through, and the final leak check uses the same rules. Email pseudonyms are a keyed hash. Before you use real data, set `SMCHAIN_MASK_SALT` to a private value and keep it the same between runs; with the public default, anyone with this code can test a guessed address against a pseudonym. `smchain run` warns when it is not set. The benchmark and demo ignore it, so that committed results replay.
+The masking rules only catch what they describe: a secret-sounding name anywhere in a key (`db.credentials.primary`), a few known token shapes, a password inside a URL, long random-looking strings and email addresses. A short password in free text, or a secret shaped like an ordinary word, gets through, and the final leak check uses the same rules. Email pseudonyms are a keyed hash. Before you use real data, set `SMCHAIN_MASK_SALT` to a private value and keep it the same between runs; with the public default, anyone with this code can test a guessed address against a pseudonym. `smchain run` warns when it is not set. The benchmark and demo ignore it, so that committed results replay.
 
 **Model licences.** Qwen2.5 3B, the reader used here, is under the Qwen Research License, which restricts commercial use. Llama 3.2 3B has its own community licence. Check both before using this at work, or point the config at models whose licences allow your use (they will need their own run: the numbers below are for these two).
 
@@ -106,9 +119,24 @@ How cost and speed were worked out:
 
 Full report: [`results/real-cpu/report.md`](results/real-cpu/report.md). How it was run, what each file proves, and how to rerun it: [`docs/REAL-RUN.md`](docs/REAL-RUN.md). A second live run from empty caches gave byte-identical answers from both small models and the same accuracy on every measure. The results page, [`docs/index.html`](docs/index.html), shows this run.
 
-### Measured rerun (December 2026)
+What it says:
 
-The table above prices estimated tokens. A later rerun measured them. Same 300 changes and the same code; the small models' answers came from a separate live CPU run; every large-model prompt (185 for the chain, 300 for Opus alone) was sent on its own to `claude-opus-5-5` at low effort through headless Claude Code on a subscription, and the usage each call reported was recorded. It did not go through the API or this repo's SDK client, so nothing was billed, and the per-call files of that rerun are not in this repository. Thinking tokens are counted in output; about 570 tokens per call that Claude Code adds itself were subtracted from input.
+- **The chain tied with Claude Opus on the main job, with help Opus did not get.** 91.3% against 89.7% on tickets, a gap of about five changes in 300. The chain was given the right answer after every change; Opus got no history.
+- **It got there at an estimated 63% less cost**, and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
+- **It was slower, and weaker on changes with no ticket.** 11.9 seconds for a typical change on a CPU against an assumed 4.2, and 83.3% against 96.7% when no ticket exists. More in [docs/LIMITS.md](docs/LIMITS.md).
+- **Naming the kind is easy for a classic model.** 95% with no language model at all.
+- **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
+
+  | Ticket picked right | |
+  |---|---|
+  | Classic ranker alone | 70.0% |
+  | Classic ranker + the small reader's ticket fields, no large model | 79.0% |
+  | Full chain (adds large-model decisions when the classic models are unsure) | 91.3% |
+- **The small writer passes the mechanical checks, which is less than being right.** It wrote 290 of the 300 sentences and every one passed: names the service and the new values, no numbers that are not in the change, up/down words agree with a single numeric change, nothing the leak rules catch. The checks do not look at old values, at added against removed, or at the rest of the wording, and some sentences state things that did not happen.
+
+### Note: a later rerun, files not in this repository
+
+**The per-call files of this rerun were not committed, so its numbers cannot be checked here.** The result above is the one the committed files prove. The rerun is kept as a note because it measured the tokens that the table above estimates (December 2026). Same 300 changes and the same code; the small models' answers came from a separate live CPU run; every large-model prompt (185 for the chain, 300 for Opus alone) was sent on its own to `claude-opus-5-5` at low effort through headless Claude Code on a subscription, and the usage each call reported was recorded. It did not go through the API or this repo's SDK client, so nothing was billed. The chain was given the right answer after every change and Opus got no history, as above. Thinking tokens are counted in output; about 570 tokens per call that Claude Code adds itself were subtracted from input.
 
 | | Small-model chain | Claude Opus alone |
 |---|---|---|
@@ -119,21 +147,7 @@ The table above prices estimated tokens. A later rerun measured them. Same 300 c
 | Large-model output tokens, measured (estimated) | 8,283 (29,808) | 26,291 (56,946) |
 | Cost per 1,000 changes at $4 / $20, measured tokens | $2.18 | $8.38 |
 
-Characters / 4 undercounts these prompts by about a third, and the 150-token reasoning allowance overcounts the output. The two errors pull in opposite directions: the estimate was close for Opus alone and too high for the chain. On measured tokens the chain cost 74% less.
-
-What it says:
-
-- **The chain matched Claude Opus on the main job.** 91% against 90% on tickets. On 300 changes that gap is about five changes, so call it a tie, not a win.
-- **It got there at an estimated 63% less cost** (74% less on the measured tokens of the rerun above), and the gap widens as it learns: in the last 100 changes the chain's estimate is about $0.16 per 100 changes against $0.80 for the large model. This holds against a model priced at those rates, without prompt caching. It is not a claim against cheaper models: at a quarter of those rates the baseline's token counts would cost about $2.00 per 1,000 changes, less than the chain's $2.97. No cheaper model was run, so its accuracy is unknown.
-- **Naming the kind is easy for a classic model.** 95% with no language model at all.
-- **Picking the ticket is where language models help, and the large one does much of it.** On the same 300 changes (`python scripts/ablation.py`, no models needed):
-
-  | Ticket picked right | |
-  |---|---|
-  | Classic ranker alone | 70.0% |
-  | Classic ranker + the small reader's ticket fields, no large model | 79.0% |
-  | Full chain (adds large-model decisions when the classic models are unsure) | 91.3% |
-- **The small writer passes the mechanical checks, which is less than being right.** It wrote 290 of the 300 sentences and every one passed: names the service and the new values, no numbers that are not in the change, up/down words agree with a single numeric change, nothing the leak rules catch. The checks do not look at old values, at added against removed, or at the rest of the wording, and some sentences state things that did not happen.
+Characters / 4 undercounts these prompts by about a third, and the 150-token reasoning allowance overcounts the output. The two errors pull in opposite directions: the estimate was close for Opus alone and too high for the chain. On the rerun's measured tokens the chain cost 74% less.
 
 ### Simulated run
 
@@ -169,7 +183,7 @@ scripts/serve_small_models.sh models       # reader on :8081, writer on :8082, c
 scripts/rerun_real.sh live                 # 300 changes, then compares with results/real-cpu
 ```
 
-`scripts/rerun_real.sh replay` does the same from the committed answers in about two minutes, with no models at all.
+`scripts/rerun_real.sh replay` does the same from the committed answers in about two minutes, with no models at all, and fails if any number differs. For an exact match, install the versions the run used first: `python -m pip install -e . -c constraints-real-run.txt`.
 
 In that config the large model is `backend: queue`. Unanswered prompts go to `results/real-cpu/stand-in/pending.jsonl`; answer them (by hand, with another model, or with the API) as JSON lines in `answers-*.jsonl`, and rerun until nothing is pending. Small-model answers are cached, so reruns are fast. To use the API instead, change the large model to `backend: anthropic`.
 
@@ -194,7 +208,8 @@ results/real-cpu/      the committed real run: results, every model call (trace)
 scripts/               pull the exact models, serve them, rerun the real run and compare; the ablation
 results/sim/           the committed simulated run
 docs/index.html        the results page for the real run (docs/sim.html for the demo)
-tests/                 offline tests
+constraints-real-run.txt  the package versions of the real run, for an exact replay
+tests/                 offline tests; one works the real-run table out again from the committed rows
 ```
 
 ## License
