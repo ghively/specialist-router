@@ -33,6 +33,7 @@ SECRET_VALUE_RES = [
     re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"),
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"\beyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*"),  # JSON web token
+    re.compile(r"\b[A-Za-z][A-Za-z0-9+.-]{0,30}://[^\s/:@]{0,100}:[^\s/]+@"),  # user:password@ in a URL
 ]
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 PSEUDO_RE = re.compile(r"<person-[0-9a-f]{6}>")
@@ -100,7 +101,8 @@ class Masker:
         return text, n + k
 
     def value(self, key: str, value: str) -> tuple[str, bool]:
-        if value and (SECRET_KEY_RE.search(key.split(".")[-1]) or looks_secret(value)):
+        # any part of the key: db.credentials.primary names a secret as much as db.password does
+        if value and (SECRET_KEY_RE.search(key) or looks_secret(value)):
             return SECRET_TOKEN, True
         masked, _ = self.text(value)
         return masked, False
@@ -119,7 +121,11 @@ class Masker:
                 ch[field] = masked
             for field in ("added", "removed"):
                 if field in ch:
-                    ch[field] = [self.value(ch["key"], x)[0] for x in ch[field]]
+                    items = [(x, *self.value(ch["key"], x)) for x in ch[field]]
+                    raw = [x for x, _masked, secret in items if secret]
+                    report["secrets"] += len(raw)
+                    report["raw_secrets"] += raw
+                    ch[field] = [masked for _x, masked, _secret in items]
             ch["masked"] = ch["new"] == SECRET_TOKEN or ch["old"] == SECRET_TOKEN
         e["message"], _ = self.text(e.get("message", ""))
         e["author"] = self.pseudonym(e["author"] + "@authors") if e.get("author") else ""

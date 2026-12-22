@@ -66,9 +66,33 @@ def test_secrets_with_dots_or_slashes_are_masked_and_blocked(secret):
     assert leak_check(f"url is now {secret}.")
 
 
+@pytest.mark.parametrize("key, value", [
+    ("db.credentials.primary", "Summer" + "2026!"),
+    ("secrets.db", "hunter2" + "-prod"),
+    ("url", "postgres://svc:" + "Winter88" + "@db/x"),
+], ids=["secret-section", "secret-top-level", "password-in-url"])
+def test_a_secret_is_masked_wherever_the_key_or_url_names_it(key, value):
+    masked, report = Masker("s").event(ev([{"key": key, "old": "", "new": value}]))
+    assert masked["changes"][0]["new"] == "[MASKED SECRET]" and report["raw_secrets"] == [value]
+
+
+def test_a_password_in_a_url_is_masked_in_free_text_and_blocked():
+    url = "postgres://svc:" + "Winter88" + "@db/x"
+    assert "Winter88" not in Masker("s").text(f"please use {url} from now on")[0]
+    assert leak_check(f"orders-api now uses {url}.")
+
+
+def test_a_secret_in_a_list_is_known_to_the_final_check():
+    token = "tok_" + "ABCDEFGHIJKL1234"
+    masked, report = Masker("s").event(ev([{"key": "keys", "old": "", "new": "", "added": [token, "plain"], "removed": []}]))
+    assert masked["changes"][0]["added"] == ["[MASKED SECRET]", "plain"]
+    assert report["secrets"] == 1 and report["raw_secrets"] == [token]
+
+
 @pytest.mark.parametrize("value", [
     "registry.example.com/inventory-api:1.8.0",
     "https://auth.example.com/oauth2/callback",
+    "https://auth.example.com:8443/users/@me",
     "services/orders-api/deploy.yaml",
     "lb-2.example.net",
     "10.20.0.0/16",
