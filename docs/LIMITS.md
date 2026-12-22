@@ -16,3 +16,8 @@ published**, so these numbers cannot be checked from this repository.
 - The chain with the optional small judge has had no end-to-end test on fresh entries.
 - Whether the chain beats one large model working alone has not been tested.
 
+## What the chain does not guard against
+
+- The chain notes "possible injection" on a page that reads like instructions to a model. The note is kept in
+  `results.jsonl` for a person to read. No step acts on it, so such a page is not held back.
+

@@ -57,27 +57,34 @@ Step-by-step detail is in [`changelog-chain/docs/DESIGN.md`](../changelog-chain/
 
 ## What was measured
 
-300 synthetic changes, run on a processor with no graphics card.
+300 synthetic changes, run on a processor with no graphics card. The chain tied with one large model on picking the ticket, at
+an estimated 63% less cost. The two did not get the same help: **the chain was given the right answer after every change, and
+the large model got no history.** The chain was also slower, and weaker on changes that have no ticket.
 
 | | Classic only | Chain | One large model |
 |---|---|---|---|
 | Right ticket | 70.0% | 91.3% | 89.7% |
+| Right on changes with no ticket | 30.0% | 83.3% | 96.7% |
 | Large-model calls | 0 | 177 | 300 |
 | Estimated cost per 1,000 changes | $0.00 | $2.97 | $8.02 |
 | Typical seconds per change | 0.0 | 11.9 | 4.2 (assumed) |
 
-Read the accuracy as a tie. The chain was cheaper and slower. Cost is worked out from token estimates (characters / 4 plus a
+Read the accuracy as a tie: the gap is about five changes. Cost is worked out from token estimates (characters / 4 plus a
 reasoning allowance) at the prices configured for the large model, not billed; the large model was Claude Opus answering through a queue,
-and its exact version was not recorded. Its speed is assumed, not timed; it also got no history, while the chain learned after every change. A cheaper hosted model
+and its exact version was not recorded. Its speed is assumed, not timed. A cheaper hosted model
 alone was not tried. Full numbers and limits: [the folder's README](../changelog-chain/README.md#results). To replay these numbers from the committed
 answers (no models or key): `scripts/rerun_real.sh replay` in `changelog-chain/`.
+
+**Note on a later rerun.** A rerun that measured the large model's tokens gave 90.3% each and 74% less cost. Its per-call files are
+not in this repository, so those two numbers cannot be checked here. The table above is what the committed files prove.
 
 ## Running it
 
 - `smchain demo` (from `changelog-chain/`, no models or key): **a simulation**. It uses simulated language models with assumed
   error rates, so its numbers (chain and large model both 88.1% on 581 changes, $2.08 against $7.94 per 1,000) differ from the
   real-run headline above.
-- `scripts/rerun_real.sh replay`: replays the real run from its committed answers and checks the numbers match.
+- `scripts/rerun_real.sh replay`: replays the real run from its committed answers and fails if any number differs. CI runs
+  it with the package versions the run used (`constraints-real-run.txt`).
 - `sha256sum -c results/real-cpu/checksums.sha256`: checks the committed result files. The model files and data have their own
   sums, which need the models downloaded and the data generated first ([REAL-RUN.md](../changelog-chain/docs/REAL-RUN.md)).
 

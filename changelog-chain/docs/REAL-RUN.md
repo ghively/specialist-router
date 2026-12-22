@@ -4,7 +4,7 @@ This is the record behind [`results/real-cpu/`](../results/real-cpu/). It says e
 
 ## In one paragraph
 
-300 synthetic config changes (612 tickets) were processed three ways: classic models only, the small-model chain, and one large model doing the whole job. The two small models ran for real on a 4-core CPU with no GPU. The large model was Claude Opus (exact version not recorded), standing in for an API call: it answered every large-model prompt without API calls and was instructed not to look at the answer key. The chain picked the right ticket 91.3% of the time, the large model 89.7%, classic alone 70.0%. Cost per 1,000 changes: chain $2.97, large model $8.02. Full numbers: [`results/real-cpu/report.md`](../results/real-cpu/report.md).
+300 synthetic config changes (612 tickets) were processed three ways: classic models only, the small-model chain, and one large model doing the whole job. The two small models ran for real on a 4-core CPU with no GPU. The large model was Claude Opus (exact version not recorded), standing in for an API call: it answered every large-model prompt without API calls and was instructed not to look at the answer key. The chain picked the right ticket 91.3% of the time, the large model 89.7%, classic alone 70.0%. Cost per 1,000 changes, estimated: chain $2.97, large model $8.02. The chain was given the right answer after every change; the large model got no history. The chain was slower (11.9 s against an assumed 4.2 s for a typical change) and weaker on changes with no ticket (83.3% against 96.7%). Full numbers: [`results/real-cpu/report.md`](../results/real-cpu/report.md).
 
 ## What is measured and what is worked out
 
@@ -118,10 +118,11 @@ The model files and the data are not in the repo, so their sums are in separate 
 **1. Replay (no models, about two minutes).** Recomputes every number from the committed answers, so you can see the results follow from them:
 
 ```bash
+python -m pip install -e . -c constraints-real-run.txt   # the package versions listed above
 scripts/rerun_real.sh replay
 ```
 
-It ends with `same results` if every number matches `results/real-cpu/metrics.json`.
+It prints `same results` if every number matches `results/real-cpu/metrics.json`. If any number differs it lists the differences and exits with an error.
 
 **2. Live rerun of the small models (about an hour on 4 cores).** Same model files, same server settings, same 300 changes, empty caches:
 

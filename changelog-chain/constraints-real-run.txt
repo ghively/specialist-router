@@ -1,0 +1,5 @@
+# The package versions the committed real run used (docs/REAL-RUN.md), so a replay can match it exactly.
+# The run used Python 3.13.
+numpy==2.5.3
+scikit-learn==1.9.1
+PyYAML==6.0.3

@@ -38,3 +38,11 @@ jobs:
       - run: python -m pytest -q
       - name: The demo runs from a clean checkout
         run: smchain demo --out results/ci --page /tmp/index.html
+      - name: The committed result files are unchanged
+        run: sha256sum -c results/real-cpu/checksums.sha256
+      - name: The real run replays to the published numbers
+        if: matrix.python == '3.13'  # the version the run used
+        run: |
+          rm -rf data
+          python -m pip install -e . -c constraints-real-run.txt
+          scripts/rerun_real.sh replay
