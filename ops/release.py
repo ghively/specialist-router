@@ -4,23 +4,22 @@ sentence was picked from, so this catches faults in the chain, not later changes
 out/health.jsonl. Usage (router folder, MLWIKI set): python ops/release.py [--results out/run-extractive] [--min 0.95]"""
 import argparse
 import json
-import re
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, ".")
 from specialist_router import catalog, fetch  # noqa: E402
+from specialist_router.text import on_page, words  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--results", default="out/run-extractive")
 ap.add_argument("--min", type=float, default=0.95)
 args = ap.parse_args()
-squash = lambda s: " ".join(re.findall(r"[a-z0-9]+", re.sub(r"<[^>]+>|\]\([^)]*\)", " ", s).lower()))  # words only: markup and spacing do not count
 entries, kept, dropped, total = catalog.entries(), [], 0, 0
 for line in (Path(args.results) / "results.jsonl").read_text().splitlines():
     record = json.loads(line)
-    page = squash(fetch.page(entries[record["id"]], "out/pages") or "") if record["id"] in entries else ""
+    page = words(fetch.page(entries[record["id"]], "out/pages") or "") if record["id"] in entries else ""
     for c in record.get("claims", []):
         total += 1
         scores = c.get("scores") or {}
@@ -28,7 +27,7 @@ for line in (Path(args.results) / "results.jsonl").read_text().splitlines():
         if (c.get("verdict") != "release" or ("small" not in scores and (scores.get("judge") or 0) < args.min)
                 or (c["field"] != "how_it_works" and scores.get("subject") is None)):
             continue
-        if squash(c["sentence"]) in page:
+        if on_page(c["sentence"], page):
             kept.append({"id": record["id"], "field": c["field"], "sentence": c["sentence"], "score": round(scores.get("small", scores.get("judge")), 3)})
         else:
             dropped += 1

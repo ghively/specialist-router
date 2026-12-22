@@ -1,4 +1,17 @@
-"""Cutting long pages without losing any of them."""
+"""Cutting long pages without losing any of them, and checking that a sentence is on its page."""
+import re
+
+
+def words(text):
+    """The words of a text in any alphabet, lower case, one space apart: case, markup and punctuation do not count."""
+    return " ".join(re.findall(r"[^\W_]+", re.sub(r"<[^>]+>|\]\([^)]*\)", " ", text).lower()))
+
+
+def on_page(sentence, page_words):
+    """Whether the sentence's words are on the page, in order and as whole words. page_words comes from words().
+    A sentence with no words is on no page."""
+    wanted = words(sentence)
+    return bool(wanted) and f" {wanted} " in f" {page_words} "
 
 
 def pieces(paragraph, limit):
